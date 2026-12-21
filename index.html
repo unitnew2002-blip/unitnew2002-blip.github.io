@@ -1,0 +1,1358 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><meta name="description" content="ПЭТ-банки и упаковка Easy Open для пищевых и непищевых продуктов."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0d12"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap&subset=cyrillic" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&display=swap" rel="stylesheet"><title>Юнпластик — главная</title><link rel="stylesheet" href="/_astro/index.BSWRKdui.css"><style>html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-behavior:allow-discrete;transition-property:overflow;transition-duration:1ms}
+</style></head><body data-menu="center" data-pos="left" data-font="jost" data-cta="outline" data-cap="callout" data-foot="bar"><style>
+  /* Medeo Sans (OFL, fonts/OFL.txt) — меню, описания, кнопки */
+  @font-face {
+    font-family: "Medeo Sans"; src: url(/hero/fonts/MedeoSansVariable.woff2) format("woff2");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+  }
+  :root {
+    --navy: #12335b;
+    --line: rgba(255, 255, 255, .26);
+    --glass: rgba(10, 18, 34, .22);
+    --ease: cubic-bezier(.2, .7, .1, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0b1220; }
+  html, body { height: auto; }
+  body { font-family: "Medeo Sans", system-ui, sans-serif; color: #fff; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* длина прокрутки, за которую проигрывается приближение банки */
+  .scrolly { position: relative; z-index: 1; height: calc(1264vh + var(--jars-hold)); --jars-hold: 50vh; }   /* z-index: поверх цеха, который подложен под последний экран */   /* было 1400vh; минус ускоренное вращение банок, остальной темп прежний */
+  .hero { position: sticky; top: 0; width: 100%; height: 100vh; min-height: 640px; overflow: hidden; }
+  /* при уходе экрана вверх содержимое отстаёт на 40% и обрезается краем — следующий блок «наезжает» (как у Магмы) */
+  .hero__shift { position: absolute; inset: 0; transform: translate3d(0, var(--exit, 0px), 0); }
+  /* каталог ушёл под цветную плашку: прячем всё, включая кнопки, у которых своя visibility: visible */
+  .hero__shift[data-away="1"], .hero__shift[data-away="1"] * { visibility: hidden !important; pointer-events: none !important; }
+  .hero__bg {
+    position: absolute; inset: 0; background: #000;
+    transform: scale(1.06); animation: bgIn 2.4s var(--ease) forwards;
+  }
+  .hero__bg .layer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; opacity: 0; z-index: 1;
+    will-change: opacity;                 /* слои всегда в видеопамяти — переключение без подготовки */
+    transition: opacity 0s linear .35s;   /* уходящее видео гаснет, только когда новое уже проявилось поверх */
+  }
+  .hero__bg .layer.on { opacity: 1; z-index: 2; transition: opacity .35s linear; }
+  .hero__bg .layer.cut { transition: none; }
+  .hero__shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(6,14,30,.55) 0%, rgba(6,14,30,.18) 30%, rgba(6,14,30,0) 46%),
+      linear-gradient(to top, rgba(6,10,20,.6) 0%, rgba(6,10,20,0) 32%);
+    transition: background .5s;
+    opacity: calc(1 - var(--p, 0) * 10);  /* затемнение нужно только под заголовок первого экрана — дальше уходит */
+  }
+  /* после первого экрана остаётся только лёгкая нейтральная полоса под меню, сцена не темнеет и не синеет */
+  .hero__band {
+    position: absolute; left: 0; right: 0; top: 0; height: 150px; pointer-events: none;
+    background: linear-gradient(rgba(4,6,10,.45), rgba(4,6,10,0)); opacity: calc(var(--p, 0) * 10);
+  }
+  body[data-pos="bottom"] .hero__shade {
+    background:
+      linear-gradient(to bottom, rgba(6,14,30,.5) 0%, rgba(6,14,30,0) 22%),
+      linear-gradient(to top, rgba(6,10,20,.78) 0%, rgba(6,10,20,.3) 30%, rgba(6,10,20,0) 50%);
+  }
+  body[data-pos="left"] .hero__shade, body[data-pos="right"] .hero__shade {
+    background:
+      linear-gradient(to bottom, rgba(6,14,30,.55) 0%, rgba(6,14,30,.15) 34%, rgba(6,14,30,0) 50%),
+      linear-gradient(to top, rgba(6,10,20,.6) 0%, rgba(6,10,20,0) 32%);
+  }
+  @keyframes bgIn { to { transform: scale(1); } }
+
+  /* ---------- шапка ---------- */
+  .header {
+    position: absolute; z-index: 5; top: 24px; left: 24px; right: 24px;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .logo {
+    flex: none; height: 64px; padding: 0 30px; border-radius: 32px;
+    background: var(--navy); display: flex; align-items: center;
+  }
+  .logo svg { width: 149px; height: 24px; display: block; }
+  .nav {
+    flex: 1; min-width: 0; height: 64px; padding: 8px; border-radius: 32px;
+    border: 1px solid var(--line); background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .nav__group { display: flex; align-items: center; gap: 6px; }
+  .nav__link {
+    height: 48px; padding: 0 14px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .25s;
+  }
+  .nav__link { position: relative; }
+  .nav__link:hover { background: rgba(255,255,255,.12); }
+  .nav__catalog { background: var(--navy); padding: 0 18px 0 16px; }
+  .nav__catalog:hover { background: #1a4277; }
+  .nav__sep { width: 1px; height: 24px; background: var(--line); margin: 0 8px; flex: none; }
+  .nav__phone { font-weight: 600; letter-spacing: .01em; }
+  .badge {
+    min-width: 22px; height: 22px; padding: 0 7px; border-radius: 4px;
+    background: rgba(255,255,255,.16); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .nav__user {
+    width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; transition: background .25s;
+  }
+  .nav__user:hover { background: rgba(255,255,255,.12); }
+  .icon { width: 18px; height: 18px; flex: none; }
+
+  /* меню без подложки: всё по левому краю, справа телефон и прочее */
+  body[data-menu="plain"] .logo { background: none; padding: 0 12px 0 8px; }
+  body[data-menu="plain"] .nav { background: none; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: flex-start; }
+  body[data-menu="plain"] .nav__group--side { margin-left: auto; }
+  body[data-menu="plain"] .nav__user { border-color: rgba(255,255,255,.4); }
+
+  /* в вариантах без фона и с лого по центру «Каталог» без синей подложки, только с иконкой */
+  body[data-menu="plain"] .nav__catalog, body[data-menu="center"] .nav__catalog { background: none; padding: 0 14px; margin-right: 0; }
+  body[data-menu="plain"] .nav__catalog:hover, body[data-menu="center"] .nav__catalog:hover { background: rgba(255,255,255,.12); }
+
+  /* логотип по центру без подложки: пункты слева, телефон/контакты/корзина справа */
+  body[data-menu="center"] .header { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  body[data-menu="center"] .nav { display: contents; }
+  body[data-menu="center"] .nav__group--main { order: 1; justify-self: start; }
+  body[data-menu="center"] .logo { order: 2; background: none; padding: 0; }
+  body[data-menu="center"] .logo svg { width: 172px; height: 28px; }
+  body[data-menu="center"] .nav__group--side { order: 3; justify-self: end; }
+  body[data-menu="center"] .nav__link { height: 40px; }
+  @media (max-width: 1360px) { body[data-menu="center"] .nav__phone span { display: none; } }
+  @media (max-width: 1180px) { body[data-menu="center"] .nav__group--main .nav__link { display: none; } }
+  .nav__burger { display: none; }
+
+  /* швейцарский: без подложек и иконок, сетка 12 колонок, волосяная линия, нумерация пунктов */
+  body[data-menu="swiss"] .header {
+    top: 0; left: 0; right: 0; padding: 26px 40px 20px;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.28);
+  }
+  body[data-menu="swiss"] .logo { grid-column: 1 / 4; height: auto; padding: 0; background: none; }
+  body[data-menu="swiss"] .logo svg { width: 140px; height: 23px; }
+  body[data-menu="swiss"] .nav {
+    display: contents; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  body[data-menu="swiss"] .nav__group--main { grid-column: 4 / 9; gap: 0; justify-content: space-between; counter-reset: n; }
+  body[data-menu="swiss"] .nav__group--side { grid-column: 9 / 13; justify-self: end; gap: 28px; }
+  body[data-menu="swiss"] .nav__link {
+    height: auto; padding: 0; margin: 0; border-radius: 0; background: none;
+    font-size: 14px; font-weight: 500; letter-spacing: -.005em; line-height: 1;
+    position: relative; transition: opacity .2s;
+  }
+  body[data-menu="swiss"] .nav__group--main .nav__link::before {
+    counter-increment: n; content: counter(n, decimal-leading-zero);
+    font-size: 10px; font-weight: 500; opacity: .5; margin-right: 8px; align-self: flex-start;
+    font-variant-numeric: tabular-nums;
+  }
+  body[data-menu="swiss"] .nav__link, body[data-menu="swiss"] .nav__user { padding: 8px 10px; margin: -8px -10px; border-radius: 8px; }
+  body[data-menu="swiss"] .nav__link:hover, body[data-menu="swiss"] .nav__user:hover { background: rgba(255,255,255,.12); }
+  body[data-menu="swiss"] .nav .icon, body[data-menu="swiss"] .nav__sep { display: none; }
+  body[data-menu="swiss"] .nav__phone { font-variant-numeric: tabular-nums; }
+  body[data-menu="swiss"] .badge { min-width: 0; height: auto; padding: 0; background: none; font-size: inherit; font-weight: inherit; }
+  body[data-menu="swiss"] .badge::before { content: "("; } body[data-menu="swiss"] .badge::after { content: ")"; }
+  body[data-menu="swiss"] .nav__user { width: auto; height: auto; border: 0; font-size: 14px; font-weight: 500; }
+  body[data-menu="swiss"] .nav__user::after { content: "Кабинет"; }
+  @media (max-width: 1240px) { body[data-menu="swiss"] .nav__phone span { display: inline; } body[data-menu="swiss"] .nav__contacts { display: none; } }
+  @media (max-width: 1060px) {
+    body[data-menu="swiss"] .nav__group--main { grid-column: 4 / 10; }
+    body[data-menu="swiss"] .nav__group--side { grid-column: 10 / 13; }
+    body[data-menu="swiss"] .nav__phone { display: none; }
+  }
+
+  /* появление шапки по пунктам */
+  .reveal { opacity: 0; transform: translateY(-10px); animation: drop .7s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 200ms); }
+  @keyframes drop { to { opacity: 1; transform: none; } }
+
+  /* ---------- текст ---------- */
+  .copy {
+    position: absolute; z-index: 3; left: 0; right: 0; padding: 0 120px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    top: 168px; transition: all .6s var(--ease);
+  }
+  .copy { opacity: calc(1 - var(--p, 0) * 12); translate: 0 calc(var(--p, 0) * -400px); }
+  body[data-pos="bottom"] .copy { top: auto; bottom: 88px; }
+  body[data-pos="left"] .copy { top: 176px; align-items: flex-start; text-align: left; padding-left: 64px; }
+  body[data-pos="right"] .copy { top: 176px; align-items: flex-end; text-align: right; padding-right: 96px; }
+
+  .title {
+    font-family: Oranienbaum, Georgia, serif; font-weight: 400; text-transform: uppercase;
+    font-size: var(--ts, clamp(42px, 5vw, 76px)); line-height: .98; letter-spacing: .005em;
+    text-shadow: 0 2px 30px rgba(0,0,0,.25);
+  }
+  body[data-font="medeo"] .title {
+    font-family: "Medeo Sans", sans-serif; font-weight: 500; text-transform: none;
+    font-size: var(--ts, clamp(38px, 4.4vw, 68px)); line-height: 1.04; letter-spacing: -.03em;
+  }
+  body[data-pos="left"] .title, body[data-pos="right"] .title { max-width: 760px; }
+  .title .w { display: inline-block; white-space: nowrap; }
+  .title .ch {
+    display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(8px);
+    animation: ch .9s var(--ease) forwards; animation-delay: calc(var(--i) * 28ms + 500ms);
+  }
+  @keyframes ch { to { opacity: 1; transform: none; filter: blur(0); } }
+  .sub {
+    margin-top: 20px; max-width: 720px; font-size: var(--ss, 18px); line-height: 1.5; color: rgba(255,255,255,.9);
+    text-shadow: 0 1px 14px rgba(0,0,0,.35);
+  }
+  .cta {
+    margin-top: 32px; height: var(--bh, 46px); padding: 0 calc(var(--bh, 46px) * .57); border-radius: var(--br, 2px);
+    color: #fff; border: 1px solid transparent;
+    font-size: var(--bf, 14px); font-weight: 500; letter-spacing: .02em;
+    display: inline-flex; align-items: center; position: relative;
+    opacity: 0; transform: translateY(8px); animation: rise .7s var(--ease) 1.9s forwards;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  /* контур — тонкая рамка, почти без веса */
+  body[data-cta="outline"] .cta { border-color: rgba(255,255,255,.45); }
+  body[data-cta="outline"] .cta:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+  /* стекло — лёгкая матовая подложка */
+  body[data-cta="glass"] .cta {
+    background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  body[data-cta="glass"] .cta:hover { background: rgba(255,255,255,.16); }
+  /* линия — просто текст с подчёркиванием, как пункты меню */
+  body[data-cta="line"] .cta { height: auto; padding: 0 0 8px; border: 0; border-radius: 0; font-size: var(--bf, 15px); }
+  body[data-cta="line"] .cta::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+    transform-origin: left; transition: transform .45s var(--ease);
+  }
+  body[data-cta="line"] .cta:hover::after { transform: scaleX(.35); }
+  /* белая — прежняя, но компактнее */
+  body[data-cta="solid"] .cta { background: #fff; color: #0b1220; border-color: #fff; }
+  body[data-cta="solid"] .cta:hover { background: transparent; color: #fff; }
+  .sub .ch { display: inline; opacity: 0; animation: fade .5s ease forwards; animation-delay: calc(var(--i) * 12ms + 1300ms); }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* ---------- подписи свойств банки (появляются по ходу скролла) ---------- */
+  .caps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .cap {
+    --th: clamp(28px, 2.5vw, 38px);
+    position: absolute; width: 360px; visibility: hidden; text-shadow: 0 1px 18px rgba(0,0,0,.45);
+  }
+  .cap.vis { visibility: visible; }
+  /* появление по времени, как в финале: точка и линия → буквы заголовка из размытия → описание */
+  .cap__title .jc { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px); transition: opacity .2s, transform .2s, filter .2s; }
+  .cap.in .cap__title .jc { opacity: 1; transform: none; filter: blur(0);
+    transition: opacity .7s, transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--cd, 0ms) + var(--i) * 32ms); }
+  .cap__text { opacity: 0; translate: 0 12px; transition: opacity .2s, translate .2s; }
+  .cap.in .cap__text { opacity: 1; translate: 0 0; transition: opacity .7s, translate .9s var(--ease); transition-delay: calc(var(--cd, 0ms) + 420ms); }
+  .cap__title {
+    font-family: Oranienbaum, Georgia, serif; font-weight: 400; text-transform: uppercase;
+    font-size: var(--th); line-height: 1; letter-spacing: .005em;
+  }
+  .cap__text { margin-top: 12px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.84); }
+  .cap__line, .cap__dot { display: none; position: absolute; }
+  /* слева: колонка по центру высоты */
+  body[data-cap="left"] .cap { left: 64px; top: 50%; margin-top: -70px; }
+  /* справа */
+  body[data-cap="right"] .cap { right: 72px; top: 50%; margin-top: -70px; width: 300px; }
+  /* внизу: угол экрана, волосяная линия сверху */
+  body[data-cap="bottom"] .cap { left: 64px; bottom: 56px; width: 420px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.3); }
+  /* выноска: текст в боковой колонке, линия от текста к детали на банке (координаты считает скрипт) */
+  body[data-cap="callout"] .cap { top: calc(var(--ay) * 1px - var(--th) / 2); width: 340px; }
+  body[data-cap="callout"] .cap[data-side="right"] { right: 96px; }
+  body[data-cap="callout"] .cap[data-side="left"] { left: 64px; }
+  body[data-cap="callout"] .cap__line, body[data-cap="callout"] .cap__dot { display: block; }
+  body[data-cap="callout"] .cap__line { top: calc(var(--th) / 2); height: 1px; width: calc(var(--len) * 1px); background: rgba(255,255,255,.55); transform: scaleX(0); transition: transform .25s var(--ease); }
+  body[data-cap="callout"] .cap.in .cap__line { transform: scaleX(1); transition: transform .7s var(--ease) .12s; }
+  body[data-cap="callout"] .cap { --cd: 380ms; }      /* с выноской заголовок ждёт, пока прорисуется линия */
+  body[data-cap="callout"] .cap__dot {
+    top: calc(var(--th) / 2 - 4px); width: 9px; height: 9px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 5px rgba(255,255,255,.18), 0 0 18px rgba(255,255,255,.6);
+    opacity: 0; scale: 0; transition: opacity .2s, scale .2s;
+  }
+  body[data-cap="callout"] .cap.in .cap__dot { opacity: 1; scale: 1; transition: opacity .3s, scale .6s cubic-bezier(.2, 1.6, .3, 1); }
+  body[data-cap="callout"] .cap[data-side="right"] .cap__line { left: calc(-14px - var(--len) * 1px); transform-origin: right; }
+  body[data-cap="callout"] .cap[data-side="right"] .cap__dot { left: calc(-18px - var(--len) * 1px); }
+  body[data-cap="callout"] .cap[data-side="left"] .cap__line { left: calc(100% + 14px); transform-origin: left; }
+  body[data-cap="callout"] .cap[data-side="left"] .cap__dot { left: calc(100% + 10px + var(--len) * 1px); }
+  @media (max-width: 820px) {
+    body[data-cap] .cap { left: 16px; right: 16px; top: auto; bottom: 40px; width: auto; margin: 0; text-align: left; }
+    body[data-cap] .cap__line, body[data-cap] .cap__dot { display: none; }
+  }
+
+  /* ---------- финальная сцена: три банки — заголовок над банкой, кнопка под ней ---------- */
+  .jars { position: absolute; inset: 0; z-index: 3; pointer-events: none; visibility: hidden; }
+  .jars.vis { visibility: visible; }
+  .jar-title, .jar-btn { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
+  .jar-title {
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    transform: translate(-50%, -100%);
+    font-family: Oranienbaum, Georgia, serif; font-weight: 400; text-transform: uppercase;
+    font-size: var(--jt, 34px); line-height: 1; letter-spacing: .01em;
+    text-shadow: 0 2px 28px rgba(0,0,0,.65), 0 0 40px rgba(255,214,150,.18);
+  }
+  /* золотая черта под заголовком — акцент */
+  .jar-title::after {
+    content: ""; position: absolute; left: 50%; bottom: -16px; width: 44px; height: 2px; margin-left: -22px; border-radius: 1px;
+    background: linear-gradient(90deg, rgba(255,214,150,0), #f3cf8f 50%, rgba(255,214,150,0));
+    transform: scaleX(0); opacity: 0; transition: transform .2s, opacity .2s;
+  }
+  /* появление: буквы всплывают из размытия по очереди, слева направо по банкам; черта рисуется от центра; затем кнопки */
+  .jar-title .jc { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px);
+    transition: opacity .2s, transform .2s, filter .2s; }
+  .jars.in .jar-title .jc { opacity: 1; transform: none; filter: blur(0);
+    transition: opacity .7s, transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--d) + var(--i) * 38ms); }
+  .jars.in .jar-title::after { transform: scaleX(1); opacity: 1;
+    transition: transform .9s var(--ease), opacity .5s; transition-delay: calc(var(--d) + 420ms); }
+  .jar-btn { opacity: 0; translate: 0 18px; scale: .96; transition: opacity .2s, translate .2s, scale .2s, background .25s; }
+  .jars.in .jar-btn { opacity: 1; translate: 0 0; scale: 1;
+    transition: opacity .6s, translate .8s var(--ease), scale .8s var(--ease), background .25s; transition-delay: var(--d), var(--d), var(--d), 0s; }   /* кнопки — вместе с заголовками, не после них */
+  .jar-tip { opacity: 0; transition: opacity .2s; }
+  .jars.in .jar-tip { opacity: 1; transition: opacity .6s; transition-delay: calc(var(--d) + 120ms); }
+  .jar-btn {
+    transform: translate(-50%, 0);
+    display: inline-flex; align-items: center; height: var(--jbh, 48px); padding: 0 calc(var(--jbh, 48px) * .6);
+    border-radius: calc(var(--jbh, 48px) / 2); font-size: var(--jbf, 15px); font-weight: 600; letter-spacing: .02em; white-space: nowrap;
+    background: #fff; color: #0b1220; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .jar-btn:hover { background: #ece7de; }
+  .jars.live .jar-btn, .jars.live .jar-tip { pointer-events: auto; }
+
+  /* подсказка у винтовой: крышка бывает алюминиевой и полимерной */
+  .jar-tip { position: relative; display: inline-flex; font-family: "Medeo Sans", sans-serif; text-transform: none; text-shadow: none; }
+  /* иконка-кнопка: два кольца — два материала крышки */
+  .jar-tip__btn { position: relative; display: flex; padding: 4px; color: rgba(255,255,255,.75); transition: color .2s; }
+  /* волны — видно, что иконка нажимается */
+  .jar-tip__btn::before, .jar-tip__btn::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55);
+    animation: tipWave 2.4s ease-out infinite; pointer-events: none;
+  }
+  .jar-tip__btn::after { animation-delay: 1.2s; }
+  @keyframes tipWave { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.9); opacity: 0; } }
+  .jar-tip:hover .jar-tip__btn::before, .jar-tip:hover .jar-tip__btn::after,
+  .jar-tip.open .jar-tip__btn::before, .jar-tip.open .jar-tip__btn::after { animation: none; opacity: 0; }
+  .jar-tip__btn svg { width: 22px; height: 22px; display: block; }
+  .jar-tip:hover .jar-tip__btn, .jar-tip.open .jar-tip__btn, .jar-tip__btn:focus-visible { color: #fff; }
+  .jar-tip__pop {
+    position: absolute; right: -4px; top: calc(100% + 26px); padding: 14px 16px;
+    opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 0;
+    transform: translateY(-8px) scale(.97); clip-path: inset(0 0 100% 0 round 6px);
+    transition: opacity .18s, transform .25s var(--ease), clip-path .25s var(--ease), visibility 0s .25s;
+  }
+  /* раскрытие: карточка вырастает из иконки сверху вниз, затем по очереди всплывают заголовок и плитки */
+  .jar-tip:hover .jar-tip__pop, .jar-tip.open .jar-tip__pop, .jar-tip:focus-within .jar-tip__pop {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: none; clip-path: inset(0 0 0 0 round 6px);
+    transition: opacity .25s, transform .55s var(--ease), clip-path .55s var(--ease), visibility 0s;
+  }
+  .jar-tip__head, .jar-tip__text, .jar-tip__row { opacity: 0; transform: translateY(10px); transition: opacity .15s, transform .15s; }
+  .jar-tip__row .cap-ico { transform: scale(.82) rotate(-8deg); transition: transform .15s; }
+  .jar-tip:hover :is(.jar-tip__head, .jar-tip__text, .jar-tip__row),
+  .jar-tip.open :is(.jar-tip__head, .jar-tip__text, .jar-tip__row),
+  .jar-tip:focus-within :is(.jar-tip__head, .jar-tip__text, .jar-tip__row) {
+    opacity: 1; transform: none; transition: opacity .4s, transform .6s var(--ease);
+  }
+  .jar-tip:hover .jar-tip__row .cap-ico, .jar-tip.open .jar-tip__row .cap-ico, .jar-tip:focus-within .jar-tip__row .cap-ico {
+    transform: none; transition: transform .7s cubic-bezier(.2, 1.4, .3, 1);   /* лёгкий «доворот» с отскоком */
+  }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__head { transition-delay: .08s; }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__text { transition-delay: .12s; }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__row { transition-delay: .16s; }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__row + .jar-tip__row { transition-delay: .26s; }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__row .cap-ico { transition-delay: .2s; }
+  .jar-tip:is(:hover, .open, :focus-within) .jar-tip__row + .jar-tip__row .cap-ico { transition-delay: .3s; }
+  @media (prefers-reduced-motion: reduce) { .jar-tip__pop, .jar-tip__head, .jar-tip__text, .jar-tip__row, .jar-tip__row .cap-ico { transition: none !important; } }
+  .jar-tip__head { display: block; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+  .jar-tip__text { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; line-height: 1.45; color: rgba(255,255,255,.75); white-space: normal; }
+  .jar-tip__row { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; font-weight: 400; white-space: nowrap; }
+  .jar-tip__row small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.55); }
+  .cap-ico { width: 44px; height: 30px; flex: none; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+
+  /* 1. Карточка: тёплая коричневая, строки с крышками */
+  body[data-tip="card"] .jar-tip__pop { width: 250px; border-radius: 6px; background: rgba(38,26,17,.82); border: 1px solid rgba(243,207,143,.18); box-shadow: 0 16px 36px rgba(0,0,0,.35); }
+  body[data-tip="card"] .jar-tip__row + .jar-tip__row { padding-top: 12px; border-top: 1px solid rgba(243,207,143,.12); }
+
+  /* 2. Плитки: крышки рядом, подписи под ними (компактнее, текст переносится — не вылезает за карточку) */
+  body[data-tip="tiles"] .jar-tip__pop, body[data-tip="tilesv"] .jar-tip__pop {
+    padding: 12px; border-radius: 6px; background: rgba(38,26,17,.82); border: 1px solid rgba(243,207,143,.18); box-shadow: 0 14px 32px rgba(0,0,0,.35);
+  }
+  body[data-tip="tiles"] .jar-tip__pop { left: -32px; right: auto; width: 140px; padding: 12px 10px 10px; }
+  body[data-tip="tiles"] .jar-tip__head { font-size: 10px; letter-spacing: .05em; text-align: center; white-space: nowrap; }
+  body[data-tip="tiles"] .jar-tip__text, body[data-tip="tilesv"] .jar-tip__text { display: none; }
+  body[data-tip="tiles"] .jar-tip__rows { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  body[data-tip="tiles"] .jar-tip__row { flex-direction: column; align-items: center; text-align: center; gap: 6px; margin: 0; padding: 10px 6px 8px;
+    border-radius: 4px; background: rgba(255,255,255,.05); font-size: 12px; white-space: normal; min-width: 0; }
+  body[data-tip="tiles"] .jar-tip__row small { font-size: 10px; line-height: 1.3; }
+  body[data-tip="tiles"] .cap-ico { width: 50px; height: 34px; }
+
+  /* 2б. Плитки в столбик: плитки сверху вниз, в каждой крышка слева, текст справа */
+  body[data-tip="tilesv"] .jar-tip__pop { width: 258px; }
+  body[data-tip="tilesv"] .jar-tip__rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  body[data-tip="tilesv"] .jar-tip__row { margin: 0; gap: 12px; padding: 10px 12px; border-radius: 4px; background: rgba(255,255,255,.05); font-size: 13px; }
+  body[data-tip="tilesv"] .jar-tip__row small { font-size: 11px; }
+  body[data-tip="tilesv"] .cap-ico { width: 46px; height: 31px; }
+
+  /* 3. Строка: без заголовка, компактная тёмная полоса с двумя крышками */
+  body[data-tip="strip"] .jar-tip__pop { padding: 10px 14px; border-radius: 6px; background: rgba(20,15,11,.78); border: 1px solid rgba(243,207,143,.14); }
+  body[data-tip="strip"] .jar-tip__head, body[data-tip="strip"] .jar-tip__text, body[data-tip="strip"] .jar-tip__row small { display: none; }
+  body[data-tip="strip"] .jar-tip__rows { display: flex; gap: 18px; }
+  body[data-tip="strip"] .jar-tip__row { margin: 0; gap: 10px; font-size: 13px; }
+  body[data-tip="strip"] .cap-ico { width: 36px; height: 25px; }
+
+  /* 4. Как в первой версии: тёмное стекло с размытием, крупное скругление */
+  body[data-tip="first"] .jar-tip__pop { width: 260px; border-radius: 12px; background: rgba(10,14,24,.72); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  body[data-tip="first"] .jar-tip__head { color: rgba(255,255,255,.5); }
+  body[data-tip="first"] .jar-tip__text { display: none; }
+  body[data-tip="first"] .jar-tip__row { font-weight: 500; }
+  @media (max-width: 820px) { .jar-btn { height: 34px; padding: 0 12px; font-size: 12px; } .jar-tip__pop { width: 220px; } }
+
+  /* ---------- точки экранов ---------- */
+  /* навигация по экранам: в покое — вертикальные риски, при наведении — карточка со списком */
+  .dots { position: fixed; z-index: 30; right: 20px; top: 50%; transform: translateY(-50%); }   /* одна на всю страницу */
+  .dots__card {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 12px;
+    border: 1px solid transparent; transition: background .35s, border-color .35s, backdrop-filter .35s;
+  }
+  .dots:hover .dots__card {
+    background: rgba(10,14,24,.55); border-color: rgba(255,255,255,.14);
+    backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  }
+  .dots a {
+    display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 15px;
+    padding: 0 8px 0 10px; border-radius: 7px; transition: background .2s, height .35s var(--ease);
+  }
+  .dots:hover a { height: 30px; }                  /* в покое риски плотной колонкой, при наведении строки расходятся под подписи */
+  .dots:hover a:hover { background: rgba(255,255,255,.1); }
+  .dots:hover a.on { background: rgba(255,255,255,.16); }
+  /* риска: тонкий скруглённый прямоугольник, активная длиннее и белая */
+  .dots i {
+    width: 3px; height: 9px; border-radius: 2px; background: rgba(255,255,255,.32); flex: none;
+    opacity: 0; animation: fade .6s ease forwards; animation-delay: calc(var(--i) * 70ms + 900ms);
+    transition: height .35s var(--ease), background .3s;
+  }
+  .dots a.on i { height: 15px; background: #fff; }
+  .dots:hover a.on i { height: 22px; }
+  .dots a:hover i { background: #fff; }
+  .dots__label {
+    display: flex; align-items: baseline; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,.66);
+    max-width: 0; overflow: hidden; opacity: 0; pointer-events: none;
+    transition: max-width .45s var(--ease), opacity .3s, color .2s; transition-delay: calc(var(--i) * 20ms);
+  }
+  .dots__label b { font-weight: 500; font-size: 11px; opacity: .55; margin-right: 10px; font-variant-numeric: tabular-nums; }
+  .dots:hover .dots__label { max-width: 220px; opacity: 1; pointer-events: auto; }
+  .dots a.on .dots__label, .dots a:hover .dots__label { color: #fff; }
+
+  /* ---------- панель вариантов ---------- */
+  .tweak { position: fixed; z-index: 20; left: 24px; bottom: 24px; font-size: 13px; }
+  .tweak__toggle {
+    height: 40px; padding: 0 16px; border-radius: 20px; background: rgba(10,18,34,.72);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 8px; font-weight: 500;
+  }
+  .tweak__toggle svg { transition: transform .3s; }
+  .tweak.open .tweak__toggle svg { transform: rotate(180deg); }
+  .tweak__panel {
+    position: absolute; left: 0; bottom: 48px; width: 280px; padding: 16px; border-radius: 16px;
+    background: rgba(10,18,34,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    opacity: 0; transform: translateY(8px); pointer-events: none; transition: .3s var(--ease);
+  }
+  .tweak.open .tweak__panel { opacity: 1; transform: none; pointer-events: auto; }
+  .tweak__label { color: rgba(255,255,255,.55); margin: 4px 0 8px; }
+  .tweak__block + .tweak__block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .tweak__h { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .tweak__label:not(:first-child) { margin-top: 16px; }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .seg--3 { grid-template-columns: repeat(3, 1fr); }
+  .tweak__panel { width: 320px; }
+  .seg button { height: 36px; font-size: 12px; border-radius: 10px; background: rgba(255,255,255,.07); transition: background .2s; }
+  .seg button:hover { background: rgba(255,255,255,.14); }
+  .seg button[aria-pressed="true"] { background: var(--navy); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .tweak__panel { max-height: calc(100vh - 110px); overflow-y: auto; }
+  .size { display: grid; grid-template-columns: 92px 1fr 52px; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .size span { color: rgba(255,255,255,.75); font-size: 12px; }
+  .size input[type=range] { width: 100%; accent-color: #fff; }
+  .size input[type=number] {
+    width: 52px; height: 28px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 12px; text-align: right;
+  }
+  .tweak__reset { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.55); text-decoration: underline; text-underline-offset: 3px; }
+  .tweak__replay { margin-top: 16px; width: 100%; height: 36px; border-radius: 10px; border: 1px solid var(--line); }
+  .tweak__replay:hover { background: rgba(255,255,255,.08); }
+
+  /* ---------- узкие экраны ---------- */
+  @media (max-width: 1240px) { .nav__phone span { display: none; } }
+  @media (max-width: 1060px) {
+    .nav__group--main .nav__link:not(.nav__catalog), .nav__group--main .nav__sep { display: none; }
+  }
+  @media (max-width: 820px) {
+    .header { top: 16px; left: 16px; right: 16px; gap: 10px; }
+    .logo { height: 52px; padding: 0 18px; }
+    .logo svg { width: 120px; }
+    .nav { height: 52px; padding: 4px; }
+    .nav__link { height: 42px; }
+    .nav__catalog span, .nav__contacts, .nav__phone, .nav__group--side .nav__sep { display: none; }
+    .nav__user { width: 42px; height: 42px; }
+    .copy, body[data-pos] .copy { padding: 0 16px; }
+    .dots { display: none; }
+    body[data-menu="swiss"] .header { padding: 18px 16px 14px; grid-template-columns: 1fr auto; }
+    body[data-menu="swiss"] .logo { grid-column: 1; }
+    body[data-menu="swiss"] .nav__group--main { display: none; }
+    body[data-menu="swiss"] .nav__group--side { grid-column: 2; gap: 20px; }
+  }
+  /* ---------- прелоадер (демо в исходном качестве) ---------- */
+  html.loading, html.loading body { overflow: hidden; }
+  .loader {
+    position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px;
+    background: #05070c; transition: opacity .7s var(--ease), visibility .7s;
+  }
+  .loader.done { opacity: 0; visibility: hidden; }
+  .loader__box { width: min(440px, 100%); }
+  .loader__logo { width: 172px; height: 28px; display: block; }
+  /* уровень загрузки — крупное число, как заголовок страницы */
+  .loader__level {
+    margin-top: 56px; display: flex; align-items: flex-start; gap: 6px; line-height: .8;
+    font-family: Oranienbaum, Georgia, serif; font-size: 128px; font-variant-numeric: tabular-nums;
+  }
+  .loader__level small { font-family: "Medeo Sans", sans-serif; font-size: 18px; font-weight: 500; opacity: .5; margin-top: 4px; }
+  .loader__bar { margin-top: 28px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .loader__bar i { display: block; height: 100%; width: calc(var(--lp, 0) * 100%); background: #fff; transition: width .3s linear; }
+  .loader__meta { margin-top: 12px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+  .loader__title { margin-top: 44px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .loader__note { margin-top: 10px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.78); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .title .ch, .sub .ch, .dots i, .hero__bg, .cta { animation: none; opacity: 1; transform: none; filter: none; }
+  }
+
+  /* ═════ Типографика Jost по образцу thisismagma.com (вариант «Jost», по умолчанию) ═════
+     Шкала Магмы: 1rem = .55vw → здесь --r. Крупное — Jost 300–320 обычным регистром, плотный трекинг;
+     подписи и кнопки — 350–400 капсом с лёгкой разрядкой; текст — 320, межстрочный 150%. */
+  :root { --r: clamp(5.4px, .55vw, 14px); }
+  body[data-font="jost"] { font-family: "Jost", system-ui, sans-serif; font-weight: 350; }
+  body[data-font="jost"] .nav__link,
+  body[data-font="jost"][data-menu="swiss"] .nav__link,
+  body[data-font="jost"][data-menu="swiss"] .nav__user { font-size: max(13px, calc(var(--r) * 1.8)); font-weight: 350; letter-spacing: 0; }
+  body[data-font="jost"] .nav__phone { font-weight: 350; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  body[data-font="jost"] .badge { font-weight: 400; }
+  /* заголовок первого экрана: начертание как .mg-hero-header h1 (320, 100%), кегль подогнан под композицию
+     прежнего заголовка-антиквы (≈ та же ширина блока, 76px при 1440), трекинг −2% */
+  body[data-font="jost"] .title {
+    font-family: "Jost", sans-serif; font-weight: 320; text-transform: none;
+    font-size: var(--ts, max(40px, calc(var(--r) * 9.6))); line-height: 1; letter-spacing: -.02em;
+  }
+  body[data-font="jost"][data-pos="left"] .title, body[data-font="jost"][data-pos="right"] .title { max-width: none; }
+  /* описание — .mg-hero-text: 2.4rem, 320, 150% */
+  body[data-font="jost"] .sub { margin-top: calc(var(--r) * 4); font-size: var(--ss, max(16px, calc(var(--r) * 2.4))); font-weight: 320; line-height: 1.5; letter-spacing: -.02rem; }
+  /* кнопка — .mg-btn_cta: 1.8rem, 400, капс, высота 6rem */
+  body[data-font="jost"] .cta {
+    margin-top: calc(var(--r) * 5); height: var(--bh, max(44px, calc(var(--r) * 6))); padding: 0 calc(var(--bh, max(44px, calc(var(--r) * 6))) * .6);
+    font-size: var(--bf, max(13px, calc(var(--r) * 1.8))); font-weight: 400; letter-spacing: .02em; text-transform: uppercase;
+  }
+  /* подписи свойств — заголовок как .mg-card-title (4.6rem, 320), текст как .mg-card-text (2.2rem, 320, 150%) */
+  body[data-font="jost"] .cap { --th: max(30px, calc(var(--r) * 4.6)); width: max(340px, calc(var(--r) * 52)); }
+  body[data-font="jost"] .cap__title { font-family: "Jost", sans-serif; font-weight: 320; text-transform: none; line-height: 1; letter-spacing: -.02em; }
+  body[data-font="jost"] .cap__text { margin-top: calc(var(--r) * 2); font-size: max(15px, calc(var(--r) * 2.2)); font-weight: 320; line-height: 1.5; letter-spacing: -.01em; }
+  /* каталог — названия банок как .mg-card-title, кнопки как .mg-btn_cta */
+  body[data-font="jost"] .jar-title { font-family: "Jost", sans-serif; font-weight: 320; text-transform: none; font-size: var(--jt, max(30px, calc(var(--r) * 5))); line-height: 1; letter-spacing: -.02em; }
+  body[data-font="jost"] .jar-btn { font-size: var(--jbf, max(12px, calc(var(--r) * 1.6))); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+  body[data-font="jost"] .jar-tip { font-family: "Jost", sans-serif; }
+  body[data-font="jost"] .jar-tip__head { font-weight: 350; letter-spacing: .02em; }
+  body[data-font="jost"] .jar-tip__row { font-weight: 350; }
+  body[data-font="jost"] .jar-tip__row small { font-weight: 320; }
+  /* навигация по разделам и загрузка */
+  body[data-font="jost"] .dots__label { font-size: max(12px, calc(var(--r) * 1.6)); font-weight: 350; letter-spacing: .02em; text-transform: uppercase; }
+  body[data-font="jost"] .dots__label b { font-weight: 350; }
+  body[data-font="jost"] .loader__level { font-family: "Jost", sans-serif; font-weight: 300; letter-spacing: -.04em; }
+  body[data-font="jost"] .loader__level small { font-family: "Jost", sans-serif; font-weight: 320; }
+  body[data-font="jost"] .loader__title { font-weight: 350; letter-spacing: .02em; }
+  body[data-font="jost"] .tweak__h { font-weight: 500; }
+</style>
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__box">
+    <svg class="loader__logo" viewBox="0 0 149 24" aria-label="ЮнБизнес"><use href="#logoMark"/></svg>
+    <div class="loader__level"><span id="loaderPct">0</span><small>%</small></div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__meta"><span id="loaderStage">Загрузка кадров анимации</span><span id="loaderMb">0 из 88 МБ</span></div>
+    <p class="loader__title">Главная · черновое полотно</p>
+    <p class="loader__note">Страница грузится целиком — первый экран в&nbsp;исходном качестве рендера, 3D-сцены, видео и&nbsp;звук, — чтобы дальше всё шло без подгрузок. Это может занять пару минут. Лучше всего смотреть в&nbsp;Chrome на&nbsp;большом экране.</p>
+  </div>
+</div>
+
+<main class="scrolly">
+<section class="hero">
+<div class="hero__shift">
+  <div class="hero__bg" aria-hidden="true">
+    <!-- интро один раз → петля «парения» → по скроллу приближение -->
+    <!-- AV1 10 бит 4:4:4 — как кадры AVIF на canvas (Chrome, Edge, Firefox); HEVC 10 бит — Safari; H.264 — запасной -->
+    <video id="vIntro" class="layer on" muted playsinline preload="none">
+      <source src="/hero/intro.av1.mp4" type='video/mp4; codecs="av01.1.09M.10"'>
+      <source src="/hero/intro.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L153.B0"'>
+      <source src="/hero/intro.mp4" type="video/mp4">
+    </video>
+    <video id="vLoop" class="layer" muted playsinline loop preload="none">
+      <source src="/hero/loop.av1.mp4" type='video/mp4; codecs="av01.1.09M.10"'>
+      <source src="/hero/loop.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L153.B0"'>
+      <source src="/hero/loop.mp4" type="video/mp4">
+    </video>
+    <!-- финал: левитация трёх банок, кадры 736–776 по косинусу, старт на 776 -->
+    <video id="vEnd" class="layer" muted playsinline loop preload="none">
+      <source src="/hero/end.av1.mp4" type='video/mp4; codecs="av01.1.09M.10"'>
+      <source src="/hero/end.hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L153.B0"'>
+      <source src="/hero/end.mp4" type="video/mp4">
+    </video>
+    <canvas id="vScroll" class="layer"></canvas>
+  </div>
+  <div class="hero__shade"></div>
+  <div class="hero__band"></div>
+
+  <header class="header">
+    <a class="logo reveal" style="--i:0" href="#" aria-label="ЮнБизнес — на главную">
+      <svg viewBox="0 0 149 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="logoMark">
+        <path d="M12.0033 11.9994V14.6379C11.9185 18.1869 6.75602 18.0409 6.75602 14.6377L6.75585 6.75212L3.07812 3.07422L3.0783 14.6377C3.0783 18.2682 5.70177 20.9498 9.3552 20.9246H15.6796V15.6759C14.4543 14.4505 13.2289 13.225 12.0033 11.9994Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+        <path d="M11.9968 11.9996L11.9966 9.36133C12.0815 5.81213 17.2441 5.95808 17.2441 9.36133V17.2471L20.922 20.9248L20.9218 9.36133C20.9216 5.73079 18.2982 3.04922 14.6447 3.07439H8.32031V8.32328C9.54569 9.54866 10.7712 10.774 11.9968 11.9996Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+        <path d="M0.404762 0H15.4628C17.811 0 19.9455 0.960584 21.4925 2.50745C23.0396 4.05449 24 6.18904 24 8.53698V24H8.53698C6.18887 24 4.05449 23.0394 2.50745 21.4925C0.960408 19.9455 0 17.8108 0 15.4628V0H0.404762ZM15.4628 0.809701H0.809349V15.463C0.809349 17.5875 1.67909 19.5196 3.07982 20.9204C4.48038 22.3211 6.41229 23.1906 8.53698 23.1906H23.1905V8.53716C23.1905 6.41246 22.3207 4.48073 20.9202 3.08C19.5194 1.67926 17.5874 0.809701 15.4628 0.809701Z" fill="white"/>
+        <path d="M138.224 6.3205H145.774C147.244 6.3205 148.447 7.5282 148.447 9.00177V10.8126H145.468V9.53849C145.468 9.07501 145.089 8.69584 144.628 8.69584H139.369C138.908 8.69584 138.529 9.07559 138.529 9.53849V14.4622C138.529 14.9249 138.907 15.3048 139.369 15.3048H144.628C145.09 15.3048 145.468 14.9258 145.468 14.4622V13.1877H148.447V14.9985C148.447 16.4721 147.243 17.6798 145.774 17.6798H138.224C136.754 17.6798 135.55 16.4732 135.55 14.9985V9.00196C135.55 7.52725 136.753 6.32069 138.224 6.32069V6.3205ZM96.4766 6.3205H104.027C105.497 6.3205 106.7 7.52896 106.7 9.00139V10.0168V10.4692V10.5677C106.7 11.1072 106.476 11.6085 106.102 12.0002C106.476 12.392 106.7 12.8928 106.7 13.4324V13.5312V13.9836V14.9987C106.7 16.4711 105.495 17.6796 104.027 17.6796H96.4766C95.009 17.6796 93.8031 16.4734 93.8031 14.9987V13.1875H96.7818V14.462C96.7818 14.9222 97.1599 15.3046 97.6219 15.3046H102.882C103.343 15.3046 103.722 14.9256 103.722 14.462V14.0303C103.722 13.5669 103.343 13.1875 102.882 13.1875H98.7725V10.8124H102.882C103.343 10.8124 103.722 10.4332 103.722 9.96953V9.5383C103.722 9.07482 103.341 8.69565 102.882 8.69565H97.6219C97.1632 8.69565 96.7818 9.07787 96.7818 9.5383V10.8124H93.8031V9.0012C93.8031 7.52648 95.0059 6.32031 96.4766 6.32031V6.3205ZM122.653 6.3205H124.751H125.632H134.404V8.69584H125.632V10.8126H133.246V13.1877H125.632V15.3044H134.404V17.6798H125.632H124.751H122.653V6.3205ZM118.146 6.3205H121.125V17.6798H118.146V13.1877H111.207V17.6798H108.228V6.3205H111.207V10.8126H118.146V6.3205ZM79.378 6.3205H82.3568V14.0221L89.2964 6.3205H92.2752V17.6798H89.2964V9.97812L82.3568 17.6798H79.378V6.3205ZM64.9531 6.3205H67.2637H67.9317H76.9596V8.69584H67.9317V10.4597H76.1507C77.0857 10.4597 77.8501 11.2285 77.8501 12.1641V15.9758C77.8501 16.9111 77.0838 17.6799 76.1507 17.6799H67.9317H67.8377H64.9531V6.32069V6.3205ZM67.9317 12.8349V15.3048H74.4862C74.6987 15.3048 74.8712 15.1312 74.8712 14.9188V13.2211C74.8712 13.0084 74.6966 12.835 74.4862 12.835H67.9317V12.8349Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+        <path d="M32 6.3205H34.9787V10.8126H37.2882V9.00177C37.2882 7.52706 38.491 6.3205 39.9616 6.3205H46.3262C47.7968 6.3205 48.9996 7.52973 48.9996 9.00177V14.9983C48.9996 16.4703 47.7941 17.6796 46.3262 17.6796H39.9616C38.4937 17.6796 37.2882 16.473 37.2882 14.9983V13.1875H34.9787V17.6796H32V6.32031V6.3205ZM60.4462 6.3205H63.4249V17.6798H60.4462V13.1877H53.5067V17.6798H50.5279V6.3205H53.5067V10.8126H60.4462V6.3205ZM41.107 8.69584H45.1812C45.643 8.69584 46.0211 9.07768 46.0211 9.53848V14.4622C46.0211 14.9228 45.6403 15.3048 45.1812 15.3048H41.107C40.6479 15.3048 40.2669 14.9258 40.2669 14.4622V9.53848C40.2669 9.07501 40.645 8.69584 41.107 8.69584Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+      </g></svg>
+    </a>
+
+    <nav class="nav reveal" style="--i:1" aria-label="Главное меню">
+      <div class="nav__group nav__group--main">
+        <a class="nav__link reveal" style="--i:2" href="#about">О компании</a>
+        <a class="nav__link nav__contacts reveal" style="--i:3" href="#contacts">Контакты</a>
+        <a class="nav__link reveal" style="--i:4" href="#docs">Документы</a>
+        <a class="nav__link reveal" style="--i:5" href="#faq">Вопросы</a>
+      </div>
+      <div class="nav__group nav__group--side">
+        <a class="nav__link nav__phone reveal" style="--i:6" href="tel:88002502995" aria-label="Позвонить: 8 800 250 29 95">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span>8 800 250 29 95</span>
+        </a>
+        <i class="nav__sep reveal" style="--i:7"></i>
+        <a class="nav__link nav__catalog reveal" style="--i:8" href="#catalog">
+          <svg class="icon" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="10" y="1" width="7" height="7" rx="2"/><rect x="1" y="10" width="7" height="7" rx="2"/><rect x="10" y="10" width="7" height="7" rx="3.5"/></svg>
+          <span>Каталог</span>
+        </a>
+        <a class="nav__link reveal" style="--i:9" href="#cart">Корзина <span class="badge">0</span></a>
+        <i class="nav__sep reveal" style="--i:10"></i>
+        <a class="nav__user reveal" style="--i:11" href="#account" aria-label="Личный кабинет">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="copy">
+    <h1 class="title" data-split>Упаковка,<br>усиливающая<br>ваш продукт</h1>
+    <p class="sub" data-split-soft>Изготавливаем ПЭТ-банки для фасовки<br>пищевых и непищевых продуктов</p>
+    <a class="cta" href="#catalog">Перейти в каталог</a>
+  </div>
+
+  <!-- data-in/out — кадры рендера, на которых подпись видна полностью; f/t — начало и конец появления -->
+  <div class="caps">
+    <div class="cap" data-side="right" data-f="165" data-in="185" data-out="300" data-t="312"
+         data-anchor="220,1000,600 250,1015,610 280,1105,680 300,1100,880">
+      <i class="cap__dot"></i><i class="cap__line"></i>
+      <h3 class="cap__title">Первичный ПЭТ</h3>
+      <p class="cap__text">Банки производятся из&nbsp;нового ПЭТ&nbsp;— материала, который применяется для бутылок питьевой воды. Вторичное сырьё не&nbsp;используется</p>
+    </div>
+    <div class="cap" data-side="left" data-f="315" data-in="335" data-out="430" data-t="445"
+         data-anchor="320,1044,396 345,1140,396 370,1156,436 395,1140,476 420,1148,548 445,1228,516">
+      <i class="cap__dot"></i><i class="cap__line"></i>
+      <h3 class="cap__title">Крышка Easy&nbsp;Open</h3>
+      <p class="cap__text">Крышка с&nbsp;кольцом открывается одним<br>движением, без&nbsp;ножа и&nbsp;консервного ключа</p>
+    </div>
+  </div>
+
+  <!-- финальная сцена: data-x/y — точка на кадре 776 рендера (2048×1080). Заголовки на одной линии над банками,
+       кнопки — под ними, у свечения постамента (банки покачиваются в пределах ~300–690 px по высоте) -->
+  <div class="jars" id="jars">
+    <h3 class="jar-title" data-x="367" data-y="270">Напиточная</h3>
+    <a class="jar-btn" data-x="367" data-y="712" href="#catalog-beverage">В каталог</a>
+
+    <h3 class="jar-title" data-x="1031" data-y="270">Easy Open</h3>
+    <a class="jar-btn" data-x="1031" data-y="712" href="#catalog-easy-open">В каталог</a>
+
+    <h3 class="jar-title" data-x="1676" data-y="270">Винтовая
+      <span class="jar-tip" id="jarTip">
+        <button class="jar-tip__btn" type="button" aria-label="Варианты крышки: алюминиевая и полимерная" aria-describedby="jarTipPop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>
+        </button>
+        <span class="jar-tip__pop" id="jarTipPop" role="tooltip">
+          <span class="jar-tip__head">Варианты крышки</span>
+          <span class="jar-tip__text">Винтовую банку можно заказать с&nbsp;одной из&nbsp;двух крышек:</span>
+          <span class="jar-tip__rows">
+            <span class="jar-tip__row"><svg class="cap-ico" viewBox="0 0 44 30" aria-hidden="true"><defs><linearGradient id="alG" x1="0" x2="1"><stop offset="0" stop-color="#7d828a"/><stop offset=".3" stop-color="#f4f5f7"/><stop offset=".55" stop-color="#a6abb3"/><stop offset=".8" stop-color="#eef0f2"/><stop offset="1" stop-color="#80858d"/></linearGradient></defs><rect x="2" y="6" width="40" height="20" rx="3" fill="url(#alG)"/><rect x="1" y="3" width="42" height="5" rx="2.5" fill="url(#alG)"/><g stroke="rgba(0,0,0,.28)" stroke-width="1"><path d="M7 10v14M11 10v14M15 10v14M19 10v14M23 10v14M27 10v14M31 10v14M35 10v14M39 10v14"/></g></svg><span>Алюминиевая<small>металлическая, с&nbsp;насечкой</small></span></span>
+            <span class="jar-tip__row"><svg class="cap-ico" viewBox="0 0 44 30" aria-hidden="true"><defs><linearGradient id="ppG" x1="0" x2="1"><stop offset="0" stop-color="#cfcac2"/><stop offset=".35" stop-color="#fbfaf8"/><stop offset=".7" stop-color="#e4e0d9"/><stop offset="1" stop-color="#c7c2ba"/></linearGradient></defs><rect x="2" y="6" width="40" height="20" rx="4" fill="url(#ppG)"/><rect x="1" y="3" width="42" height="5" rx="2.5" fill="url(#ppG)"/><g stroke="rgba(0,0,0,.12)" stroke-width="1.4"><path d="M8 10v14M14 10v14M20 10v14M26 10v14M32 10v14M38 10v14"/></g></svg><span>Полимерная<small>пластиковая, лёгкая</small></span></span>
+          </span>
+        </span>
+      </span>
+    </h3>
+    <a class="jar-btn" data-x="1676" data-y="712" href="#catalog-screw">В каталог</a>
+  </div>
+
+</div>
+</section>
+</main>
+
+<!-- навигация по блокам всей страницы: точки справа, при наведении раскрываются в список.
+     data-go — кадр покадровой анимации (первый экран и каталог), data-to — блок страницы, data-at — доля его высоты -->
+<nav class="dots" aria-label="Разделы страницы">
+  <div class="dots__card">
+  <a href="#top" class="on" style="--i:0" data-go="0"><span class="dots__label"><b>01</b>Главная</span><i></i></a>
+  <a href="#props" style="--i:1" data-go="200"><span class="dots__label"><b>02</b>Свойства банки</span><i></i></a>
+  <a href="#catalog" style="--i:2" data-go="700"><span class="dots__label"><b>03</b>Каталог</span><i></i></a>
+  <a href="#production" style="--i:3" data-chapter="production" data-to="[data-bridge]" data-at="0"><span class="dots__label"><b>04</b>Производство</span><i></i></a>
+  <a href="#team" style="--i:4" data-chapter="team" data-title="[data-team-title]" data-to="[data-team-runway]" data-at=".2"><span class="dots__label"><b>05</b>Команда</span><i></i></a>
+  <a href="#partners" style="--i:5" data-chapter="partners" data-title="[data-partners-title]" data-to="[data-partners-runway]" data-at=".4"><span class="dots__label"><b>06</b>Партнёры</span><i></i></a>
+  <a href="#contacts" style="--i:6" data-to="#contacts" data-at="0"><span class="dots__label"><b>07</b>Контакты</span><i></i></a>
+  </div>
+</nav>
+
+
+<!-- переключатель вариантов (для показа, на сайте не нужен) -->
+<div class="tweak" id="tweak">
+  <div class="tweak__panel" role="group" aria-label="Варианты">
+    <section class="tweak__block">
+      <h4 class="tweak__h">Шапка</h4>
+      <div class="tweak__label">Меню</div>
+      <div class="seg" data-key="menu">
+        <button data-v="swiss">Швейцарский</button>
+        <button data-v="pill">С подложкой</button>
+        <button data-v="plain">Без фона</button>
+        <button data-v="center">Лого по центру</button>
+      </div>
+    </section>
+    <section class="tweak__block">
+      <h4 class="tweak__h">Первый экран</h4>
+      <div class="tweak__label">Заголовок</div>
+      <div class="seg" data-key="pos">
+        <button data-v="top">Сверху по центру</button>
+        <button data-v="bottom">Снизу по центру</button>
+        <button data-v="left">Слева</button>
+        <button data-v="right">Справа</button>
+      </div>
+      <div class="tweak__label">Шрифт заголовка</div>
+      <div class="seg seg--3" data-key="font">
+        <button data-v="jost">Jost</button>
+        <button data-v="oranienbaum">Oranienbaum</button>
+        <button data-v="medeo">Medeo</button>
+      </div>
+      <div class="tweak__label">Кнопка</div>
+      <div class="seg" data-key="cta">
+        <button data-v="outline">Контур</button>
+        <button data-v="glass">Стекло</button>
+        <button data-v="line">Линия</button>
+        <button data-v="solid">Белая</button>
+      </div>
+      <div class="tweak__label">Размеры, px</div>
+      <label class="size"><span>Заголовок</span><input type="range" data-size="ts" min="28" max="140"><input type="number" data-size="ts" min="10" max="240"></label>
+      <label class="size"><span>Описание</span><input type="range" data-size="ss" min="12" max="32"><input type="number" data-size="ss" min="8" max="60"></label>
+      <label class="size"><span>Кнопка: высота</span><input type="range" data-size="bh" min="28" max="80"><input type="number" data-size="bh" min="20" max="120"></label>
+      <label class="size"><span>Кнопка: скругление</span><input type="range" data-size="br" min="0" max="26"><input type="number" data-size="br" min="0" max="60"></label>
+      <label class="size"><span>Кнопка: шрифт</span><input type="range" data-size="bf" min="10" max="24"><input type="number" data-size="bf" min="8" max="40"></label>
+    </section>
+    <section class="tweak__block">
+      <h4 class="tweak__h">Подписи при скролле</h4>
+      <div class="tweak__label">Расположение</div>
+      <div class="seg" data-key="cap">
+        <button data-v="callout">Выноска</button>
+        <button data-v="left">Слева</button>
+        <button data-v="right">Справа</button>
+        <button data-v="bottom">Внизу</button>
+      </div>
+    </section>
+    <section class="tweak__block">
+      <h4 class="tweak__h">Финал: три банки</h4>
+      <div class="tweak__label">Подсказка у винтовой</div>
+      <div class="seg" data-key="tip">
+        <button data-v="card">Карточка</button>
+        <button data-v="tiles">Плитки</button>
+        <button data-v="tilesv">Плитки в столбик</button>
+        <button data-v="strip">Строка</button>
+        <button data-v="first">Первая версия</button>
+      </div>
+      <div class="tweak__label">Размеры, px</div>
+      <label class="size"><span>Заголовок</span><input type="range" data-size="jt" min="16" max="72"><input type="number" data-size="jt" min="10" max="120"></label>
+      <label class="size"><span>Кнопка: высота</span><input type="range" data-size="jbh" min="28" max="80"><input type="number" data-size="jbh" min="20" max="120"></label>
+      <label class="size"><span>Кнопка: шрифт</span><input type="range" data-size="jbf" min="10" max="24"><input type="number" data-size="jbf" min="8" max="40"></label>
+    </section>
+    <section class="tweak__block">
+      <h4 class="tweak__h">Футер</h4>
+      <div class="tweak__label">Вариант</div>
+      <div class="seg" data-key="foot">
+        <button data-v="bar">Строка</button>
+        <button data-v="cols">Колонки</button>
+      </div>
+    </section>
+    <button class="tweak__reset" id="sizeReset">Сбросить размеры</button>
+    <button class="tweak__replay" id="replay">Повторить анимацию</button>
+  </div>
+  <button class="tweak__toggle" id="tweakToggle" aria-expanded="false">
+    Варианты
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg>
+  </button>
+</div>
+
+<script>
+  // разбивка текста на буквы для анимации появления
+  function split(el, soft) {
+    if (!el.dataset.src) el.dataset.src = el.innerHTML;
+    let i = 0;
+    const parts = el.dataset.src.split(/(<br\s*\/?>)/i);
+    el.innerHTML = parts.map(p => {
+      if (/^<br/i.test(p)) return '<br>';
+      return p.split(' ').filter(Boolean).map(w => {
+        const chars = [...w].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('');
+        return soft ? chars : `<span class="w">${chars}</span>`;
+      }).join(soft ? ' ' : ' ');
+    }).join('');
+    el.setAttribute('aria-label', el.textContent);
+  }
+  const title = document.querySelector('[data-split]');
+  const sub = document.querySelector('[data-split-soft]');
+  function play() {
+    split(title); split(sub, true);
+    document.querySelectorAll('.reveal, .dots i, .hero__bg, .cta').forEach(n => {
+      n.style.animation = 'none'; n.offsetHeight; n.style.animation = '';
+    });
+  }
+  play();
+
+  // размеры, которые можно задать руками; без значения работает размер из стилей
+  const SIZES = ['ts', 'ss', 'bh', 'br', 'bf', 'jt', 'jbh', 'jbf'];
+  const SIZE_DEFAULTS = {};          // размеры по умолчанию — из стилей (у Jost — шкала Магмы, тянется с шириной экрана)
+  const cta = () => document.querySelector('.cta');
+  const jarTitle = () => document.querySelector('.jar-title'), jarBtn = () => document.querySelector('.jar-btn');
+  const sizeOf = { ts: () => title, ss: () => sub, bh: cta, br: cta, bf: cta, jt: jarTitle, jbh: jarBtn, jbf: jarBtn };
+  const sizeProp = { bh: 'height', br: 'borderTopLeftRadius', jbh: 'height' };
+  function syncSizes() {                    // ползунки показывают то, что сейчас на экране
+    for (const k of SIZES) {
+      const cs = getComputedStyle(sizeOf[k]());
+      const v = state[k] || Math.round(parseFloat(cs[sizeProp[k] || 'fontSize']));
+      document.querySelectorAll(`[data-size="${k}"]`).forEach(i => { if (document.activeElement !== i) i.value = v; });
+    }
+  }
+  document.querySelectorAll('[data-size]').forEach(i => i.addEventListener('input', () => {
+    if (i.value === '') return;
+    state[i.dataset.size] = String(Math.round(+i.value)); apply();
+  }));
+  document.getElementById('sizeReset').addEventListener('click', () => { SIZES.forEach(k => delete state[k]); Object.assign(state, SIZE_DEFAULTS); apply(); });
+  addEventListener('resize', () => syncSizes());
+
+  // варианты: запоминаются в адресе (#pos=left&font=inter), чтобы можно было скинуть ссылку
+  const fromHash = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+  // старые ссылки (до версии на Jost) несут шрифт и размеры в пикселях — их сбрасываем, остальные варианты оставляем
+  if (fromHash.type !== 'jost') { ['font', ...SIZES].forEach(k => delete fromHash[k]); fromHash.type = 'jost'; }
+  const state = Object.assign({ menu: 'center', pos: 'left', font: 'jost', cta: 'outline', cap: 'callout', tip: 'tiles', foot: 'bar', ...SIZE_DEFAULTS }, fromHash);
+  function apply() {
+    document.body.dataset.menu = state.menu;
+    document.body.dataset.pos = state.pos;
+    document.body.dataset.font = state.font;
+    document.body.dataset.cta = state.cta;
+    document.body.dataset.cap = state.cap;
+    document.body.dataset.tip = state.tip;
+    document.body.dataset.foot = state.foot;
+    document.getElementById('tweak').hidden = state.ui === '0';
+    for (const k of SIZES) {
+      if (state[k]) document.body.style.setProperty('--' + k, state[k] + 'px');
+      else document.body.style.removeProperty('--' + k);
+    }
+    syncSizes();
+    document.querySelectorAll('.seg').forEach(seg => {
+      seg.querySelectorAll('button').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.v === state[seg.dataset.key])));
+    });
+    history.replaceState(null, '', '#' + new URLSearchParams(state));
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    state[b.closest('.seg').dataset.key] = b.dataset.v;
+    apply(); split(title); split(sub, true);
+  }));
+  apply();
+
+  const tweak = document.getElementById('tweak');
+  document.getElementById('tweakToggle').addEventListener('click', e => {
+    const open = tweak.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+  document.getElementById('replay').addEventListener('click', play);
+
+  // ── фон: интро → петля «парения», при скролле — кадры рендера на canvas ──
+  // Числа ниже — номера кадров рендера: старый Gold 0001–0440 (правильный свет), новый Gold 0441–0543 (посадка банки,
+  // луч старого рендера гаснет на 441–475), чёрное 0544–0548, Gold_2 0549–0776 (проявление 549–560). Скролл продолжает ровно с того
+  // кадра, на котором сейчас видео, а при возврате наверх видео идёт дальше с того же места.
+  const INTRO_END = 116, LOOP_A = 96, LOOP_B = 138, LOOP_FPS = 60, LOOP_LEN = 360, LAST = 776;
+  const SRC_W = 2048, SRC_H = 1080, CACHE = 64, DECODERS = 8;
+  const vIntro = document.getElementById('vIntro');
+  const vLoop = document.getElementById('vLoop');
+  const vScroll = document.getElementById('vScroll');
+  const vEnd = document.getElementById('vEnd');
+  // петля начинает с фазы кадра LOOP_IN (подъём), а не с верхней точки 776
+  vEnd.addEventListener('loadeddata', () => { if (vEnd.paused && vEnd.currentTime < 0.01) vEnd.currentTime = END_T0; }, { once: true });
+  const END_A = 736, END_B = 776, END_LEN = 360;     // финальная петля: косинус по кадрам 736–776, 60 fps
+  // левитация начинается, как только банки встали: скролл ведёт кадры до LOOP_IN — нижней точки петли,
+  // где у косинуса нулевая скорость, — и петля стартует оттуда же; остаток прокрутки (~50vh) банки уже парят
+  const LOOP_IN = 736;
+  const END_T0 = (2 * Math.PI - Math.acos((LOOP_IN - (END_A + END_B) / 2) / ((END_B - END_A) / 2))) / (2 * Math.PI) * END_LEN / LOOP_FPS;
+  const scrolly = document.querySelector('.scrolly');
+  const heroShift = document.querySelector('.hero__shift');   // переход ставит data-away, когда каталог скрыт под цветом
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // f0 — кадр, с которого начался скролл (там стояло видео начала); f1 — кадр, на котором он заканчивается
+  // (там стоит финальная петля). Скролл всегда идёт между ними — поэтому стыков нет ни сверху, ни снизу.
+  let idle = vIntro, mode = 'idle', f0 = 1, f1 = LOOP_IN, target = 1, shown = 1, dir = 1, last = performance.now();
+
+  // cut — переключить без растворения (интро и петля идут кадр в кадр)
+  function show(v, cut) {
+    [vIntro, vLoop, vEnd, vScroll].forEach(x => { x.classList.toggle('cut', !!cut); x.classList.toggle('on', x === v); });
+  }
+  // петлю показываем только когда у неё уже есть кадр, иначе мелькнёт чёрный фон
+  function toLoop() {
+    idle = vLoop; vLoop.currentTime = 0;
+    const reveal = () => { if (mode === 'idle') show(vLoop, true); };
+    vLoop.play().then(() => vLoop.requestVideoFrameCallback ? vLoop.requestVideoFrameCallback(reveal) : reveal()).catch(reveal);
+  }
+  vIntro.addEventListener('ended', toLoop);
+  // интро запускает прелоадер (startHero), чтобы клиент увидел его с начала
+
+  // какой кадр рендера сейчас на экране у видео
+  function idleFrame() {
+    if (idle === vIntro) return Math.min(INTRO_END, Math.floor(vIntro.currentTime * 24) + 1);
+    const i = Math.round(vLoop.currentTime * LOOP_FPS) % LOOP_LEN;    // петля — синус по кадрам 96–138
+    return (LOOP_A + LOOP_B) / 2 + (LOOP_B - LOOP_A) / 2 * Math.sin(2 * Math.PI * i / LOOP_LEN);
+  }
+
+  function endFrame() {
+    const i = Math.round(vEnd.currentTime * LOOP_FPS) % END_LEN;
+    return (END_A + END_B) / 2 + (END_B - END_A) / 2 * Math.cos(2 * Math.PI * i / END_LEN);
+  }
+
+  // темп скролла по участкам: [с кадра, сколько скролла на кадр]; 1 — обычный темп.
+  // вращение банок на подиумах перед каталогом идёт быстрее
+  // путь банки из портала — как было; вращение на подиумах до самой остановки (628–736) — 50% длины;
+  // хвост левитации (736–776) — 0.63: это лишь прокрутка, пока парят банки, до наезда цветного блока (~50vh)
+  const PACE = [[1, 1], [628, 0.5], [736, 0.63]];
+  function pace(f) {                                // кадр → «длина скролла» от начала
+    let s = 0;
+    for (let k = 0; k < PACE.length; k++) {
+      const [a, w] = PACE[k], b = PACE[k + 1] ? PACE[k + 1][0] : Infinity;
+      if (f <= a) break;
+      s += (Math.min(f, b) - a) * w;
+    }
+    return s;
+  }
+  function unpace(s) {                              // обратно: «длина скролла» → кадр
+    let acc = 0;
+    for (let k = 0; k < PACE.length; k++) {
+      const [a, w] = PACE[k], b = PACE[k + 1] ? PACE[k + 1][0] : Infinity, len = (b - a) * w;
+      if (s <= acc + len) return a + (s - acc) / w;
+      acc += len;
+    }
+    return LAST;
+  }
+  const frameAt = (from, to, p) => unpace(pace(from) + (pace(to) - pace(from)) * p);
+
+  // высоту блока берём из кэша: читать offsetHeight каждый кадр после записей стилей = лишний пересчёт раскладки
+  const heroEl = document.querySelector('.hero');
+  let lastP = '';
+  const readHold = () => parseFloat(getComputedStyle(scrolly).getPropertyValue('--jars-hold')) / 100 * innerHeight || 0;
+  let scrollyH = scrolly.offsetHeight, holdPx = readHold();
+  addEventListener('resize', () => { scrollyH = scrolly.offsetHeight; holdPx = readHold(); });
+  function progress() {
+    // последние --jars-hold (полэкрана) кадры уже не двигают: банки парят, названия и кнопки стоят,
+    // и только потом наезжает текстовый блок — успеть заметить кнопки «В каталог»
+    const max = scrollyH - innerHeight - holdPx;
+    if (max <= 0) return 0;
+    return Math.min(1, Math.max(0, scrollY / max));
+  }
+  function tick() {
+    const p = progress();
+    // --p нужен только первому экрану (затемнение, уход заголовка) и после 0.1 уже не меняет картинку.
+    // Пишем на .hero и только при изменении: на body он заставлял пересчитывать стили всей страницы каждый кадр
+    const pv = Math.min(p, 0.1).toFixed(4);
+    if (pv !== lastP) { heroEl.style.setProperty('--p', pv); lastP = pv; }
+    // q — доля пути кадров: 1, как только дошли до кадра, с которого начинается левитация
+    const q = Math.min(1, p / ((pace(LOOP_IN) - pace(f0)) / (pace(LAST) - pace(f0))));
+    const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (mode === 'idle' && !noFrames) {
+      // пока играет видео, кадры вокруг его текущего кадра уже раскодированы —
+      // при первом движении колеса холсту не нужно их ждать
+      shown = target = idleFrame(); dir = 1;
+      sendFrames({ s: shown, t: target, d: dir, e: epoch, draw: drawn < 0 });   // холст заранее «прогрет» одним кадром
+      if (p > 0.002) {                              // начали скроллить: видео замирает на текущем кадре
+        idle.pause(); f0 = shown = idleFrame(); resetDrawn(); mode = 'enter';
+      }
+    }
+    if (mode === 'end') {
+      // каталог целиком ушёл под переход — петлю ставим на паузу, чтобы она не мешала цеху отрисовываться
+      const away = heroShift.dataset.away === '1' || scrollY > scrollyH;
+      if (away !== vEnd.paused) { if (away) vEnd.pause(); else vEnd.play().catch(() => {}); }
+      if (away) { navActive(now); requestAnimationFrame(tick); return; }
+      // финальная петля играет; кадры вокруг неё держим раскодированными на случай скролла назад
+      shown = target = endFrame(); dir = -1;
+      sendFrames({ s: shown, t: target, d: dir, e: epoch, draw: false });
+      if (q < 0.998) {                              // скроллят назад: петля замирает, скролл продолжает с её кадра
+        vEnd.pause(); f1 = shown = endFrame(); resetDrawn(); mode = 'leave';
+      }
+    }
+    if (mode !== 'idle' && mode !== 'end') {
+      target = frameAt(f0, f1, q);
+      if (Math.abs(target - shown) > 0.5) dir = target > shown ? 1 : -1;
+      shown += (target - shown) * (1 - Math.exp(-dt * 6));   // инерция: кадры мягко догоняют скролл
+      sendFrames({ s: shown, t: target, d: dir, e: epoch, draw: true });
+      // холст проявляется поверх замершего видео, только когда на нём тот же кадр
+      if ((mode === 'enter' || mode === 'leave') && drawn > 0 && Math.abs(drawn - shown) < 1.5) { show(vScroll); mode = 'scroll'; }
+      // докрутили до конца и кадры догнали скролл — дальше банки левитируют в видеопетле
+      if (mode === 'scroll' && q >= 0.998 && Math.abs(shown - f1) < 0.5 && vEnd.readyState >= 2 && !vEnd.seeking) {
+        show(vEnd); vEnd.play().catch(() => {}); mode = 'end';
+      }
+      // вернулись наверх и кадры догнали скролл — видео продолжает с того же места
+      if (p <= 0.002 && Math.abs(shown - f0) < 0.6) {
+        if (mode !== 'enter') show(idle);
+        idle.play().catch(() => {}); mode = 'idle';
+      }
+    }
+    captions(mode === 'scroll' || mode === 'end' || mode === 'leave' ? shown : 0, p);
+    navActive(now);
+    requestAnimationFrame(tick);
+  }
+
+  // навигация по блокам: где начинается каждый блок (в пикселях скролла), какой сейчас активен
+  const navLinks = [...document.querySelectorAll('.dots a')];
+  function navTarget(a) {
+    if (a.dataset.go !== undefined) {                // кадр анимации → скролл (как в progress(), с паузой перед текстом)
+      const F = +a.dataset.go, max = scrollyH - innerHeight - holdPx;
+      const from = mode === 'idle' ? idleFrame() : f0;
+      return F ? max * (pace(F) - pace(from)) / (pace(LAST) - pace(from)) : 0;
+    }
+    // Главы цеха считает сама сцена: распорки (team-runway и прочие) стоят в документе не там,
+    // где проходят главы, и целиться в них — промах (клик по «Команде» попадал за конец её главы).
+    if (a.dataset.chapter && window.sceneChapters) {
+      const top = window.sceneChapters()[a.dataset.chapter];
+      if (typeof top === 'number' && isFinite(top)) return top;
+    }
+    const el = document.querySelector(a.dataset.to);
+    if (!el) return Infinity;
+    return el.getBoundingClientRect().top + scrollY + (+a.dataset.at || 0) * el.offsetHeight;
+  }
+  let navAt = [], navNext = 0, navOn = -1;
+  function navActive(now) {
+    // позиции блоков перечитываем раз в секунду: цех дорисовывает свои отрезки после загрузки
+    if (now >= navNext) { navAt = navLinks.map(navTarget); navNext = now + 1000; }
+    const y = scrollY + innerHeight * .5;
+    let on = 0;
+    navAt.forEach((t, i) => { if (y >= t) on = i; });
+    if (on !== navOn) { navLinks.forEach((a, i) => a.classList.toggle('on', i === on)); navOn = on; }
+  }
+  addEventListener('resize', () => { navNext = 0; });
+  navLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const top = navTarget(a);
+    if (!isFinite(top)) return;
+    // Заголовок раздела должен вылезти заново: снимаем отметку, сцена вернёт её на следующем кадре —
+    // и анимация появления проигрывается с начала, даже если мы уже стоим внутри этого раздела.
+    if (a.dataset.title) document.querySelector(a.dataset.title)?.removeAttribute('data-visible');
+    // далеко (через весь цех) — сразу, без долгой прокрутки; рядом — плавно.
+    // Прокрутку ведёт Lenis: нативный smooth-скролл дерётся с ним и идёт рывками.
+    const far = Math.abs(top - scrollY) > innerHeight * 4;
+    if (window.pageScrollTo) window.pageScrollTo(top, far);
+    else scrollTo({ top, behavior: far ? 'instant' : 'smooth' });
+    navNext = 0;                                    // активный пункт пересчитать сразу, не через секунду
+  }));
+
+  // подсказка у винтовой банки: наведение — на десктопе, нажатие — на тач-экранах
+  const jarTip = document.getElementById('jarTip');
+  jarTip.querySelector('button').addEventListener('click', e => { e.stopPropagation(); jarTip.classList.toggle('open'); });
+  document.addEventListener('click', () => jarTip.classList.remove('open'));
+
+  // подписи: прозрачность по кадру рендера, для выноски — точка там, где деталь на экране
+  const caps = [...document.querySelectorAll('.cap')].map(el => ({
+    el, f: +el.dataset.f, in: +el.dataset.in, out: +el.dataset.out, t: +el.dataset.t,
+    anchor: el.dataset.anchor.split(' ').map(s => s.split(',').map(Number)),
+  }));
+  const smooth = x => x * x * (3 - 2 * x);
+  caps.forEach(c => {                               // заголовки подписей — по буквам, как в финале
+    const h = c.el.querySelector('.cap__title'), txt = h.textContent;
+    let i = 0;
+    h.setAttribute('aria-label', txt.trim());
+    h.innerHTML = txt.trim().split(/( +)/).map(w => /^ +$/.test(w) ? ' ' :
+      `<span style="white-space:nowrap">${[...w].map(ch => `<span class="jc" style="--i:${i++}" aria-hidden="true">${ch}</span>`).join('')}</span>`).join('');
+  });
+  const jarsBox = document.getElementById('jars');
+  const jarEls = [...jarsBox.querySelectorAll('.jar-title, .jar-btn')];
+  // заголовки финала — по буквам; --d задаёт очередь: левая банка, центральная, правая
+  jarsBox.querySelectorAll('.jar-title').forEach((h, k) => {
+    const t = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    let i = 0;
+    const span = document.createElement('span'); span.setAttribute('aria-label', t.textContent.trim());
+    span.innerHTML = [...t.textContent.trim()].map(c => c === ' ' ? ' ' : `<span class="jc" style="--i:${i++}" aria-hidden="true">${c}</span>`).join('');
+    h.replaceChild(span, t);
+    const d = k * 160 + 'ms';
+    h.style.setProperty('--d', d);
+    h.nextElementSibling?.style.setProperty('--d', d);
+  });
+  function jarTags(f) {                             // заголовки и кнопки проявляются, как только три банки встали на места
+    const a = smooth(Math.min(1, Math.max(0, (f - 650) / 30)));   // кадры 650–680 (анимация стартует ~665, пока банки ещё крутятся); во время левитации — видны
+    // анимация появления идёт по времени: включается, когда банки почти встали, выключается, если ушли назад
+    if (a > .5) jarsBox.classList.add('in'); else if (a < .1) jarsBox.classList.remove('in');
+    jarsBox.classList.toggle('vis', a > 0 || jarsBox.classList.contains('in'));
+    jarsBox.classList.toggle('live', jarsBox.classList.contains('in'));
+    // координаты зависят только от размера окна: пишем, когда он изменился (а не каждый кадр)
+    if (!a || jarsAt === innerWidth + 'x' + innerHeight) return;
+    jarsAt = innerWidth + 'x' + innerHeight;
+    const sc = Math.max(innerWidth / SRC_W, innerHeight / SRC_H);
+    for (const el of jarEls) {
+      el.style.setProperty('--x', (innerWidth / 2 + (el.dataset.x - SRC_W / 2) * sc).toFixed(1));
+      el.style.setProperty('--y', (innerHeight / 2 + (el.dataset.y - SRC_H / 2) * sc).toFixed(1));
+    }
+  }
+  let jarsAt = '';
+  function captions(f, p) {
+    jarTags(f);
+    const callout = document.body.dataset.cap === 'callout';
+    const sc = Math.max(innerWidth / SRC_W, innerHeight / SRC_H);
+    for (const c of caps) {
+      const a = f <= c.f || f >= c.t ? 0 : f < c.in ? smooth((f - c.f) / (c.in - c.f)) : f > c.out ? smooth((c.t - f) / (c.t - c.out)) : 1;
+      // появление по времени: включается в середине подхода, гаснет, когда подпись уходит
+      if (a > .5) c.el.classList.add('in'); else if (a < .15) c.el.classList.remove('in');
+      const on = a > 0 || c.el.classList.contains('in');
+      c.el.classList.toggle('vis', on);
+      if (!callout || !on) continue;
+      // точка привязки на кадре рендера → координаты на экране (с тем же кадрированием, что у холста)
+      const A = c.anchor; let k = 0;
+      while (k < A.length - 2 && f > A[k + 1][0]) k++;
+      const [f1, x1, y1] = A[k], [f2, x2, y2] = A[k + 1] || A[k];
+      const u = Math.min(1, Math.max(0, (f - f1) / ((f2 - f1) || 1)));
+      const ax = innerWidth / 2 + (x1 + (x2 - x1) * u - SRC_W / 2) * sc;
+      const ay = innerHeight / 2 + (y1 + (y2 - y1) * u - SRC_H / 2) * sc;
+      // длина линии — от края текста до точки на детали. Ширину блока меряем один раз (до записей кадра),
+      // а не каждый кадр: чтение после записи заставляло браузер пересчитывать раскладку посреди кадра
+      if (!c.w || c.wAt !== innerWidth) { c.w = c.el.offsetWidth; c.wAt = innerWidth; }
+      const w = c.w, right = c.el.dataset.side === 'right';
+      const len = right ? (innerWidth - 96 - w) - 14 - ax : ax - (64 + w) - 14;
+      const ays = ay.toFixed(1), lens = Math.max(0, len).toFixed(1);
+      if (ays !== c.ays) { c.el.style.setProperty('--ay', ays); c.ays = ays; }
+      if (lens !== c.lens) { c.el.style.setProperty('--len', lens); c.lens = lens; }
+    }
+  }
+
+  // Кадры скролла: AVIF 4:4:4 в полном разрешении рендера, рисуются на canvas (как на unplastic.ru).
+  // Сжатые файлы грузятся все; раскодированными держим только окно вокруг текущего кадра —
+  // все 542 в памяти заняли бы ~4,8 ГБ, и браузер стал бы перекодировать их прямо во время скролла.
+  //
+  // Загрузка, раскодирование и рисование живут в отдельном потоке (Worker + OffscreenCanvas). Каждый раскодированный
+  // кадр — 8,8 МБ вне JS; примерно через 90 кадров браузер собирает мусор, и в основном потоке это была пауза ~30 мс
+  // на всю страницу (скролл, подписи, переход). В отдельном потоке пауза задевает только сам холст, страница идёт ровно.
+  // Основной поток каждый кадр сообщает, какой кадр нужен (shown/target), поток отвечает, какой нарисовал (drawn).
+  function framesCore(post) {
+    const LAST = 776, SRC_W = 2048, SRC_H = 1080, CACHE = 64, DECODERS = 8, LOOP_A = 96, LOOP_B = 138;
+    const blobs = [], bitmaps = new Map(), decoding = new Set(), tries = {};
+    let base = '', canvas = null, ctx = null, shown = 1, target = 1, dir = 1, drawn = -1, epoch = 0;
+    let noFrames = false, decodeErrors = 0, loadedBytes = 0, attempted = 0;
+    function decode(i) {
+      if (i < 1 || i > LAST || !blobs[i] || bitmaps.has(i) || decoding.has(i)) return;
+      decoding.add(i);
+      createImageBitmap(blobs[i]).then(bm => {           // раскодирование идёт в пуле потоков браузера
+        bitmaps.set(i, bm);
+        if (bitmaps.size > CACHE) {                       // выкидываем самые дальние от текущего кадра
+          const far = [...bitmaps.keys()].sort((a, b) => Math.abs(b - shown) - Math.abs(a - shown));
+          for (const k of far.slice(0, bitmaps.size - CACHE)) { bitmaps.get(k).close(); bitmaps.delete(k); }
+        }
+      }).catch(() => {
+        if (++decodeErrors > 3 && !bitmaps.size && !noFrames) { noFrames = true; post({ noFrames: true }); }
+      }).finally(() => decoding.delete(i));
+    }
+    function prefetch() {                                 // по ходу движения: от текущего кадра к цели и дальше
+      const cur = Math.round(shown);
+      const ahead = Math.min(Math.abs(Math.round(target) - cur) + 12, CACHE - 16);
+      for (let d = 0; d <= ahead && decoding.size < DECODERS; d++) decode(cur + dir * d);
+      for (let d = 1; d <= 6 && decoding.size < DECODERS; d++) decode(cur - dir * d);
+    }
+    function pick(i) {                                    // кадр не готов — лучше задержаться на пройденном
+      for (let d = 0; d <= 12; d++) if (bitmaps.has(i - dir * d)) return i - dir * d;
+      for (let d = 1; d <= LAST; d++) { if (bitmaps.has(i + d)) return i + d; if (bitmaps.has(i - d)) return i - d; }
+      return -1;
+    }
+    function draw(i) {
+      const k = pick(i);
+      if (k < 0 || k === drawn || !ctx) return;
+      const cw = canvas.width, ch = canvas.height;
+      const sc = Math.max(cw / SRC_W, ch / SRC_H);       // как object-fit: cover
+      ctx.drawImage(bitmaps.get(k), (cw - SRC_W * sc) / 2, (ch - SRC_H * sc) / 2, SRC_W * sc, SRC_H * sc);
+      drawn = k;
+      post({ drawn: k, e: epoch });
+    }
+    // сначала качаем кадры, с которых обычно начинается скролл, потом остальные от грубого к точному
+    const order = [], queued = new Set();
+    const add = i => { if (i >= 1 && i <= LAST && !queued.has(i)) { queued.add(i); order.push(i); } };
+    for (let i = LOOP_A; i <= LOOP_B + 24; i++) add(i);
+    for (let step = 16; step >= 1; step /= 2) for (let i = 1; i <= LAST; i += step) add(i);
+    let next = 0;
+    function load() {
+      if (next >= order.length) return;
+      const i = order[next++];
+      fetch(`${base}${String(i).padStart(4, '0')}.avif`)
+        .then(r => { if (!r.ok) throw r.status; return r.blob(); })
+        .then(b => { blobs[i] = b; loadedBytes += b.size; attempted++; })
+        .catch(() => { if ((tries[i] = (tries[i] || 0) + 1) < 4) order.push(i); else attempted++; })   // сбой сети — повторим
+        .finally(() => { post({ loaded: loadedBytes, attempted }); load(); });
+    }
+    return function handle(m) {
+      if (m.init) {
+        base = m.init.base; canvas = m.init.canvas; ctx = canvas.getContext('2d', { alpha: false });
+        for (let n = 0; n < 10; n++) load();
+        return;
+      }
+      if (m.fit) {                                        // холст в полной плотности экрана (retina)
+        canvas.width = m.fit[0]; canvas.height = m.fit[1];
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        drawn = -1;
+        return;
+      }
+      shown = m.s; target = m.t; dir = m.d;
+      if (m.e !== epoch) { epoch = m.e; drawn = -1; }     // основной поток ждёт свежей отрисовки (смена режима, ресайз)
+      if (noFrames) return;
+      prefetch();
+      if (m.draw) draw(Math.round(shown));
+    };
+  }
+
+  let noFrames = false, drawn = -1, epoch = 0, attempted = 0, loadedBytes = 0;
+  function onFrames(m) {
+    if (m.drawn !== undefined) { if (m.e === epoch) drawn = m.drawn; return; }
+    if (m.loaded !== undefined) { loadedBytes = m.loaded; attempted = m.attempted; showLoad(); return; }
+    if (m.noFrames) {                                     // браузер не умеет AVIF — остаёмся на видео
+      noFrames = true;
+      if (mode !== 'idle') { show(idle); idle.play().catch(() => {}); mode = 'idle'; }
+    }
+  }
+  let sendFrames;
+  {
+    const base = new URL('/hero/frames/', location.href).href;
+    let off = null;
+    try {                                                 // отдельный поток, если браузер умеет рисовать в нём
+      if (typeof OffscreenCanvas === 'function' && vScroll.transferControlToOffscreen && new OffscreenCanvas(1, 1).getContext('2d')) {
+        const src = `const handle = (${framesCore.toString()})(m => postMessage(m)); onmessage = e => handle(e.data);`;
+        const worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+        worker.onmessage = e => onFrames(e.data);
+        off = vScroll.transferControlToOffscreen();
+        worker.postMessage({ init: { base, canvas: off } }, [off]);
+        sendFrames = m => worker.postMessage(m);
+      }
+    } catch (err) { off = null; sendFrames = null; }
+    if (!sendFrames) {                                    // иначе — тот же код в основном потоке
+      const handle = framesCore(onFrames);
+      handle({ init: { base, canvas: vScroll } });
+      sendFrames = handle;
+    }
+  }
+  function resetDrawn() { drawn = -1; epoch++; }
+  function fit() {
+    const k = Math.min(devicePixelRatio || 1, 2);
+    sendFrames({ fit: [Math.round(innerWidth * k), Math.round(innerHeight * k)] });
+    resetDrawn();
+  }
+
+  // ── прелоадер: страница открывается, только когда загружено всё — кадры и оба видео целиком ──
+  const loader = document.getElementById('loader');
+  const FRAMES_BYTES = 72149904;                    // сумма файлов frames/*.avif
+  let started = false;
+  // ── Эти файлы нужны не сразу (фильм по кнопке, музыка по переключателю, шрифты по первому тексту),
+  //    поэтому тянем их здесь же: к моменту, когда до них дойдут, они уже в кэше.
+  //    Всё остальное — цех, зал команды, логотипы, экраны — грузит сама сцена, её ждём по событиям ниже.
+  const EXTRA = ['/media/unplastic.mp4', '/media/ambience.m4a',
+    '/fonts/ScienceGothic-Light.woff', '/fonts/ScienceGothic-Medium.woff'];
+  const EXTRA_BYTES = 6612848;
+  let extraGot = 0, extraDone = false;
+  // Сцена ниже по странице докладывает о себе двумя событиями: цех нарисовал первый кадр и
+  // зал команды собран с прогретыми шейдерами. Пока их нет, первый экран не открываем.
+  const sceneCanvas = document.querySelector('[data-webgl]');
+  let sceneDrawn = !sceneCanvas, sceneAssets = !sceneCanvas;
+  // видео качаем целиком в память (а не потоком): при воспроизведении не будет буферизации и потери качества
+  const vids = [vIntro, vLoop, vEnd].map(v => {
+    const src = [...v.querySelectorAll('source')].find(x => v.canPlayType(x.type) !== '');
+    return { v, url: src && src.getAttribute('src'), size: 3e6, got: 0, ready: false };
+  });
+  async function fetchVideo(x) {
+    try {
+      const r = await fetch(x.url); if (!r.ok) throw r.status;
+      x.size = +r.headers.get('content-length') || x.size;
+      const reader = r.body.getReader(), chunks = [];
+      for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); x.got += value.length; showLoad(); }
+      x.v.querySelectorAll('source').forEach(el => el.remove());
+      x.v.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+    } catch { x.v.preload = 'auto'; }              // не вышло — пусть браузер грузит сам
+    x.v.load();
+    await new Promise(res => { x.v.addEventListener('canplaythrough', res, { once: true }); setTimeout(res, 15000); });
+    x.ready = true; showLoad();
+  }
+  const mb = b => (b / 1e6).toFixed(0);
+  function startHero() {
+    if (started) return; started = true;
+    loader.classList.add('done'); document.documentElement.classList.remove('loading');
+    play();                                         // анимация заголовка и меню — заново, уже на виду
+    if (still) toLoop(); else { vIntro.currentTime = 0; vIntro.play().catch(toLoop); }
+  }
+  function showLoad() {
+    const total = FRAMES_BYTES + EXTRA_BYTES + vids.reduce((a, x) => a + x.size, 0);
+    const got = loadedBytes + extraGot + vids.reduce((a, x) => a + x.got, 0);
+    const framesDone = attempted >= LAST, videosDone = vids.every(x => x.ready);
+    const sceneDone = sceneDrawn && sceneAssets;
+    const all = framesDone && videosDone && extraDone && sceneDone;
+    const k = all ? 1 : Math.min(.99, got / total);
+    loader.style.setProperty('--lp', k.toFixed(3));
+    document.getElementById('loaderPct').textContent = Math.floor(k * 100);
+    document.getElementById('loaderMb').textContent = `${mb(got)} из ${mb(total)} МБ`;
+    document.getElementById('loaderStage').textContent =
+      all ? 'Готово'
+        : !framesDone ? 'Загрузка кадров анимации'
+        : !videosDone ? 'Загрузка видео'
+        : !sceneDone ? 'Сборка 3D-сцены'
+        : 'Загрузка медиа';
+    if (all && !started) setTimeout(startHero, 400);
+  }
+  async function fetchExtra() {
+    // Читаем до конца, чтобы файл осел в кэше браузера; размер известен заранее, прогресс по файлам.
+    await Promise.all(EXTRA.map(async url => {
+      try {
+        const r = await fetch(url, { cache: 'force-cache' });
+        if (r.ok) extraGot += (await r.arrayBuffer()).byteLength;
+      } catch { /* не вышло — страница просто догрузит это по месту */ }
+      showLoad();
+    }));
+    extraDone = true; showLoad();
+  }
+  if (sceneCanvas) {
+    // Флаг — на случай, если сцена успела доложить раньше, чем мы подписались.
+    if (window.sceneAssetsReady) sceneAssets = true;
+    if (!document.querySelector('.scene--intro-pending')) sceneDrawn = true;
+    const ready = () => { sceneDrawn = true; showLoad(); };
+    const assets = () => { sceneAssets = true; showLoad(); };
+    sceneCanvas.addEventListener('scene:ready', ready, { once: true });
+    sceneCanvas.addEventListener('scene:assets', assets, { once: true });
+    // Сцена не загрузилась или молчит — первый экран всё равно открываем, он самодостаточен.
+    sceneCanvas.addEventListener('scene:error', () => { ready(); assets(); }, { once: true });
+    setTimeout(() => { if (!sceneDrawn || !sceneAssets) { ready(); assets(); } }, 90000);
+  }
+  vids.forEach(fetchVideo);
+  fetchExtra();
+  document.documentElement.classList.add('loading');
+  history.scrollRestoration = 'manual'; scrollTo(0, 0);
+
+  fit(); addEventListener('resize', fit);
+  requestAnimationFrame(tick);
+</script><div class="scene-loader" data-scene-loader data-astro-cid-mrblhqtc><div class="scene-loader__content" data-astro-cid-mrblhqtc><span class="scene-loader__title" data-astro-cid-mrblhqtc>UNPLASTIC</span><span class="scene-loader__track" aria-hidden="true" data-astro-cid-mrblhqtc></span><p class="scene-loader__status" role="status" aria-live="polite" data-loader-status data-astro-cid-mrblhqtc>Загружаем сцену</p><button class="scene-loader__retry" type="button" data-loader-retry hidden data-astro-cid-mrblhqtc>Попробовать снова</button><noscript>Для просмотра 3D-сцены включите JavaScript.</noscript></div></div><main class="scene scene--intro-pending" aria-label="Упаковочный цех" aria-busy="true"><canvas class="scene__canvas" data-webgl aria-label="Упаковочный цех. Прокручивайте страницу, чтобы двигаться по маршруту камеры. Для бокового смещения двигайте курсор или проведите пальцем в сторону."></canvas><div class="bridge" data-bridge><div class="bridge__veil" aria-hidden="true"></div><div class="bridge__content"><div class="bridge__container" data-bridge-container><h2 class="bridge__header" data-bridge-label>О нас</h2><div class="bridge__text" data-bridge-text><p data-bridge-quote>11&nbsp;лет делаем ПЭТ-банки для крупнейших брендов России&nbsp;— прозрачные, как стекло.</p></div></div></div></div><div class="bridge-lead" data-scene-lead aria-hidden="true"></div><div class="bridge-tint" data-lenis-prevent><span class="bridge-tint__label">Цвет плашки</span><input class="bridge-tint__input" type="color" value="#21160e" aria-label="Цвет плашки перехода" data-bridge-color><button class="bridge-tint__pick" type="button" data-bridge-pick hidden>Пипетка</button><code class="bridge-tint__hex" data-bridge-hex>#21160e</code></div><script type="module">var e=document.querySelector(`[data-bridge]`),t=e.querySelector(`.bridge__veil`),n=e.querySelector(`[data-bridge-container]`),r=e.querySelector(`[data-bridge-label]`),i=e.querySelector(`[data-bridge-text]`),a=document.querySelector(`.scrolly`),o=document.querySelector(`.hero__shift`),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;function c(e){let t=e.textContent.replace(/[ \t\r\n]+/g,` `).trim();e.setAttribute(`aria-label`,t),e.textContent=``;let n=[];return t.split(` `).forEach((t,r)=>{r&&e.append(` `);let i=document.createElement(`span`);i.className=`w`,i.setAttribute(`aria-hidden`,`true`);for(let e of t){let t=document.createElement(`span`);t.className=`c`,t.textContent=e,t.style.setProperty(`--i`,String(n.length)),n.push(t),i.append(t)}e.append(i)}),n}c(r);var l=c(e.querySelector(`[data-bridge-quote]`)),u=.1,d=1+u*(l.length-1),f=new Float32Array(l.length).fill(.2),p=0,m=performance.now(),h=-1,g=-1,_=!1;function v(c){let v=Math.min(.1,(c-m)/1e3);m=c;let y=innerHeight,b=e.getBoundingClientRect();if(b.top>y*2||b.bottom<-y){h!==0&&o&&(o.style.transform=``,h=0);let e=b.bottom<-y;o&&e!==_&&(o.style.visibility=e?`hidden`:``,o.dataset.away=e?`1`:``,_=e);return}let x=a?a.getBoundingClientRect().bottom:y,S=r.getBoundingClientRect(),C=i.getBoundingClientRect(),w=n.getBoundingClientRect(),T=Math.max(0,y-b.top),E=Math.min(0,x-y),D=Math.round((-.6*T-E)*10)/10;o&&D!==h&&(o.style.transform=D?`translate3d(0, ${D}px, 0)`:``,h=D);let O=b.top<0;o&&O!==_&&(o.style.visibility=O?`hidden`:``,o.dataset.away=O?`1`:``,_=O),S.top<y*.92?e.classList.add(`label-in`):S.top>y&&e.classList.remove(`label-in`),C.top<y?e.classList.add(`text-in`):C.top>y+100&&e.classList.remove(`text-in`);let k=s?1:Math.min(1,Math.max(0,(y-w.top)/(y*.7)));p+=(k-p)*(1-Math.exp(-v*3.5)),Math.abs(k-p)<5e-4&&(p=k);let A=p*d;for(let e=0;e<l.length;e++){let t=.2+.8*Math.min(1,Math.max(0,A-u*e));Math.abs(t-f[e])>.002&&(f[e]=t,l[e].style.opacity=t.toFixed(3))}let j=Math.min(1,Math.max(0,-b.top/(y*.6))),M=Math.round((1-j)*(1-j)*1e3)/1e3;M!==g&&(t.style.opacity=String(M),g=M)}var y=0;addEventListener(`page:frame`,()=>{y=performance.now(),v(y)});var b=e=>{e-y>200&&v(e),requestAnimationFrame(b)};document.fonts.ready.then(()=>requestAnimationFrame(b));var x=document.querySelector(`.scene`),S=document.querySelector(`[data-bridge-color]`),C=document.querySelector(`[data-bridge-hex]`),w=document.querySelector(`[data-bridge-pick]`),T=e=>{x.style.setProperty(`--bridge-color`,e),S.value=e,C.textContent=e;try{localStorage.setItem(`bridge-color`,e)}catch{}};try{let e=localStorage.getItem(`bridge-color`);e&&T(e)}catch{}S.addEventListener(`input`,()=>T(S.value));var E=window.EyeDropper;E&&(w.hidden=!1,w.addEventListener(`click`,async()=>{try{T((await new E().open()).sRGBHex)}catch{}}));</script><section class="film-ui" data-production-finale hidden aria-label="Финал экскурсии" data-astro-cid-ibpsrixh><div class="chapter-dots" aria-hidden="true" data-astro-cid-ibpsrixh><i data-astro-cid-ibpsrixh></i><i data-astro-cid-ibpsrixh></i><i data-astro-cid-ibpsrixh></i><i data-astro-cid-ibpsrixh></i><i data-astro-cid-ibpsrixh></i><i data-astro-cid-ibpsrixh></i></div><h2 class="scene-title" data-astro-cid-ibpsrixh>Собственное<br data-astro-cid-ibpsrixh>производство</h2><div class="facts" data-facts data-astro-cid-ibpsrixh><dl class="facts__grid" data-astro-cid-ibpsrixh><div class="facts__tile facts__tile--wide" data-astro-cid-ibpsrixh><dt data-astro-cid-ibpsrixh>150+</dt><dd data-astro-cid-ibpsrixh>позиций в&nbsp;ассортименте</dd></div><div class="facts__tile" data-astro-cid-ibpsrixh><dt data-astro-cid-ibpsrixh>11&nbsp;лет</dt><dd data-astro-cid-ibpsrixh>на&nbsp;рынке</dd></div><div class="facts__tile" data-astro-cid-ibpsrixh><dt data-astro-cid-ibpsrixh>50&nbsp;млн</dt><dd data-astro-cid-ibpsrixh>изделий в&nbsp;год</dd></div></dl></div><button class="watch" type="button" aria-haspopup="dialog" aria-controls="production-player" data-watch data-astro-cid-ibpsrixh>Смотреть фильм</button></section><dialog id="production-player" class="film-player" aria-label="Фильм о производстве Юнпластик" data-lenis-prevent data-astro-cid-ibpsrixh><button class="film-player__close" type="button" data-close-film data-astro-cid-ibpsrixh>Закрыть <span aria-hidden="true" data-astro-cid-ibpsrixh>×</span></button><video controls playsinline preload="none" data-src="/media/unplastic.mp4" poster="/media/production-poster.jpg" aria-label="Собственное производство" data-astro-cid-ibpsrixh></video></dialog><script type="module">var e=document.querySelector(`#production-player`),t=e.querySelector(`video`),n=document.querySelector(`[data-production-finale]`).querySelector(`[data-watch]`);n.addEventListener(`click`,()=>{e.showModal(),t.hasAttribute(`src`)||(t.src=t.dataset.src),t.play().catch(()=>{})}),e.querySelector(`[data-close-film]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{t.pause(),n.focus({preventScroll:!0})});</script><div class="finale-runway" data-finale-runway aria-hidden="true"></div><section class="team-ui" aria-hidden="true" data-astro-cid-eebbandq><h2 class="scene-title" data-reveal data-team-title data-astro-cid-eebbandq>Команда</h2><div class="team-ui__caption" data-team-caption data-astro-cid-eebbandq><strong data-team-name data-astro-cid-eebbandq></strong><span data-team-role data-astro-cid-eebbandq></span></div></section><section data-team-controls hidden inert aria-label="Команда Юнпластик" data-astro-cid-eebbandq><ul data-astro-cid-eebbandq><li data-team-member data-photos="/_astro/01-1.B5eClQ49.webp /_astro/01-2.da1jBrYR.webp /_astro/01-3.BQxGEeah.webp" data-focus="0.475 0.315 0.196" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/02-1.BSsGPTGT.webp /_astro/02-2.LFX1m6GH.webp /_astro/02-3.B3eL4RTc.webp /_astro/02-4.BLThhulx.webp" data-focus="0.475 0.252 0.168" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/03-1.DXvMDB6m.webp /_astro/03-2.DGtfVDfD.webp /_astro/03-3.DVAt-mrK.webp" data-focus="0.465 0.34 0.167" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/04-1.r_U9SShS.webp /_astro/04-2.DZLgX-IV.webp" data-focus="0.524 0.403 0.172" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/05-1.XHA8ds4g.webp /_astro/05-2.DkOS1CUK.webp" data-focus="0.469 0.23 0.144" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/06-1.D2nyEmEq.webp /_astro/06-2.D0Xg8kDz.webp" data-focus="0.365 0.377 0.168" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/07-1.Lfg5-Gyc.webp /_astro/07-2.ODM0EH9z.webp /_astro/07-3.BjywK4tt.webp" data-focus="0.496 0.353 0.184" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/08-1.Bi14pgqY.webp /_astro/08-2.DnG7KK7U.webp /_astro/08-3.BxQ4R_tY.webp" data-focus="0.488 0.272 0.213" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/09-1.C-pGyTDF.webp /_astro/09-2.BhNhxYHb.webp" data-focus="0.444 0.309 0.189" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-photos="/_astro/10-1.CzdphM0A.webp /_astro/10-2.8zsmriow.webp" data-focus="0.471 0.236 0.194" data-name="Имя Фамилия" data-role="Должность" data-astro-cid-eebbandq>Имя Фамилия, Должность</li><li data-team-member data-placeholder data-photos="data:image/webp;base64,UklGRqwEAABXRUJQVlA4IKAEAACwiQCdASogAyADPjEYjESiIaEQBAAgAwS0t3C7sI2gBaWych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOFAAA/v/yzx/oPivgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" data-name="" data-role="" data-astro-cid-eebbandq>Свободное место</li><li data-team-member data-placeholder data-photos="data:image/webp;base64,UklGRqwEAABXRUJQVlA4IKAEAACwiQCdASogAyADPjEYjESiIaEQBAAgAwS0t3C7sI2gBaWych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOFAAA/v/yzx/oPivgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" data-name="" data-role="" data-astro-cid-eebbandq>Место генерального директора</li></ul><button type="button" data-retry-portraits hidden data-astro-cid-eebbandq>Повторить загрузку галереи</button></section><div class="team-runway" data-team-runway aria-hidden="true"></div><div class="team-hold" data-team-hold aria-hidden="true"></div><section class="partners" data-partners hidden inert aria-label="Партнёры" data-astro-cid-edpm6wi3><h2 class="scene-title" data-reveal data-partners-title data-astro-cid-edpm6wi3>Партнёры</h2><ul data-astro-cid-edpm6wi3><li data-astro-cid-edpm6wi3><button type="button" class="object" data-brand="oreh" aria-label="Намажь орех" aria-pressed="true" data-astro-cid-edpm6wi3></button></li><li data-astro-cid-edpm6wi3><button type="button" class="object" data-brand="foodvill" aria-label="Foodvill" aria-pressed="false" data-astro-cid-edpm6wi3></button></li><li data-astro-cid-edpm6wi3><button type="button" class="object" data-brand="noyer" aria-label="Noyer" aria-pressed="false" data-astro-cid-edpm6wi3></button></li><li data-astro-cid-edpm6wi3><button type="button" class="object" data-brand="arikon" aria-label="Арикон" aria-pressed="false" data-astro-cid-edpm6wi3></button></li><li data-astro-cid-edpm6wi3><button type="button" class="object" data-brand="delikateska" aria-label="Деликатеска" aria-pressed="false" data-astro-cid-edpm6wi3></button></li></ul></section><div class="partners-runway" data-partners-runway aria-hidden="true"></div><div class="partners-hold" data-partners-hold aria-hidden="true"></div><aside class="scene-tools" aria-label="Настройки изображения" data-lenis-prevent><button class="scene-tools__toggle" data-scene-settings aria-controls="scene-settings-panel" aria-expanded="false" type="button" hidden>Настройки сцены</button><div id="scene-settings-panel" class="scene-tools__panel" hidden></div></aside></main><footer class="site-footer" id="contacts" data-astro-cid-nns7i3if><!-- вариант 1: колонки --><div class="foot foot--cols" data-astro-cid-nns7i3if><a class="foot__logo" href="https://unplastic.ru" aria-label="ЮнБизнес — на главную" data-astro-cid-nns7i3if><svg viewBox="0 0 149 24" aria-hidden="true" data-astro-cid-nns7i3if><use href="#logoMark" data-astro-cid-nns7i3if></use></svg></a><div class="foot__cols" data-astro-cid-nns7i3if><section data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Каталог</h2><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>Напиточные банки</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars/easy-open" data-astro-cid-nns7i3if>Easy Open</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>С винтовой крышкой</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>Крышки</a></li></ul></section><section data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Навигация</h2><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars/easy-open" data-astro-cid-nns7i3if>Банки</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/equipment" data-astro-cid-nns7i3if>Оборудование</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/about" data-astro-cid-nns7i3if>О компании</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/documents" data-astro-cid-nns7i3if>Документы</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/questions" data-astro-cid-nns7i3if>Вопросы</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/contacts" data-astro-cid-nns7i3if>Контакты</a></li></ul></section><section data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Связаться</h2><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="tel:88002502995" data-astro-cid-nns7i3if>8 800 250 29 95</a></li><li data-astro-cid-nns7i3if><a href="mailto:sales@unbusiness.ru" data-astro-cid-nns7i3if>sales@unbusiness.ru</a></li><li class="foot__note" data-astro-cid-nns7i3if>Бесплатно по России</li></ul></section></div></div><!-- вариант 2: строка --><div class="foot foot--bar" data-astro-cid-nns7i3if><a class="foot__logo" href="https://unplastic.ru" aria-label="ЮнБизнес — на главную" data-astro-cid-nns7i3if><svg viewBox="0 0 149 24" aria-hidden="true" data-astro-cid-nns7i3if><use href="#logoMark" data-astro-cid-nns7i3if></use></svg></a><div class="foot__bar" data-astro-cid-nns7i3if><section class="foot__contact" data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Связаться</h2><div class="foot__contact-list" data-astro-cid-nns7i3if><a class="foot__phone" href="tel:88002502995" data-astro-cid-nns7i3if>8 800 250 29 95</a><a class="foot__mail" href="mailto:sales@unbusiness.ru" data-astro-cid-nns7i3if>sales@unbusiness.ru</a><span class="foot__note" data-astro-cid-nns7i3if>Бесплатно по России</span></div></section><nav class="foot__links" aria-label="Подвал" data-astro-cid-nns7i3if><section data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Каталог</h2><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>Напиточные банки</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars/easy-open" data-astro-cid-nns7i3if>Easy Open</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>С винтовой крышкой</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars" data-astro-cid-nns7i3if>Крышки</a></li></ul></section><section data-astro-cid-nns7i3if><h2 data-astro-cid-nns7i3if>Навигация</h2><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/jars/easy-open" data-astro-cid-nns7i3if>Банки</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/catalog/equipment" data-astro-cid-nns7i3if>Оборудование</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/about" data-astro-cid-nns7i3if>О компании</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/documents" data-astro-cid-nns7i3if>Документы</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/questions" data-astro-cid-nns7i3if>Вопросы</a></li><li data-astro-cid-nns7i3if><a href="https://unplastic.ru/contacts" data-astro-cid-nns7i3if>Контакты</a></li></ul></section></nav></div></div><div class="foot__legal" data-astro-cid-nns7i3if><span data-astro-cid-nns7i3if>© 2026 «ЮН БИЗНЕС»</span><span data-astro-cid-nns7i3if>ИНН 7707350299, ОГРН 1157746809384</span><a href="https://unplastic.ru/policy/privacy" data-astro-cid-nns7i3if>Политика конфиденциальности</a></div></footer><button class="sound" type="button" data-sound-toggle aria-pressed="false" title="Включить звук" hidden data-astro-cid-bqc7nllt><svg class="sound__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" data-astro-cid-bqc7nllt><path class="sound__cone" d="M2.6 7.6h3.3L10.2 4.1v11.8L5.9 12.4H2.6z" data-astro-cid-bqc7nllt></path><path class="sound__wave sound__wave--near" d="M13 7.8a3.4 3.4 0 0 1 0 4.4" data-astro-cid-bqc7nllt></path><path class="sound__wave sound__wave--far" d="M15.4 5.5a6.8 6.8 0 0 1 0 9" data-astro-cid-bqc7nllt></path><line class="sound__slash" x1="3.4" y1="16.6" x2="16.6" y2="3.4" data-astro-cid-bqc7nllt></line></svg><span class="sound__sr" data-sound-label data-astro-cid-bqc7nllt>Включить звук</span></button><script type="module">var e=`/media/ambience.m4a`,t=.22,n=.7,r=`unplastic:sound:2`,i=document.querySelector(`[data-sound-toggle]`),a=i?.querySelector(`[data-sound-label]`);if(i&&a){let o,s,c,l,u,d=!1,f=(e,t)=>{if(!o||!s)return;let n=o.currentTime;s.gain.cancelScheduledValues(n),s.gain.setValueAtTime(s.gain.value,n),s.gain.linearRampToValueAtTime(e,n+t)},p=()=>(u||=fetch(e).then(t=>{if(!t.ok)throw Error(`${e}: ${t.status}`);return t.arrayBuffer()}).then(e=>o.decodeAudioData(e)).then(e=>l=e),u),m=()=>{let e=d?`Выключить звук`:`Включить звук`;i.setAttribute(`aria-pressed`,String(d)),i.title=e,a.textContent=e},h=async()=>{if(o??=new AudioContext,o.state===`suspended`&&await o.resume(),o.state!==`running`)throw Error(`Звук ещё не разрешён браузером`);if(!l){i.dataset.busy=``;try{await p()}finally{delete i.dataset.busy}}d&&(s??=new GainNode(o,{gain:0}),s.connect(o.destination),c?.stop(),c=new AudioBufferSourceNode(o,{buffer:l,loop:!0}),c.connect(s),c.start(),f(t,2.5))},g=()=>{f(0,n);let e=c;c=void 0,window.setTimeout(()=>{e?.stop(),e?.disconnect(),d||o?.suspend()},760)},_=e=>{try{localStorage.setItem(r,e?`on`:`off`)}catch{}},v=()=>{};i.addEventListener(`click`,()=>{v(),d=!d,m(),_(d),d?h().catch(e=>{d=!1,m(),console.warn(`Фоновый звук не запустился`,e)}):g()}),document.addEventListener(`visibilitychange`,()=>{d&&(document.hidden?(f(0,n),window.setTimeout(()=>{document.hidden&&d&&o?.suspend()},760)):o?.resume().then(()=>f(t,1.2)))});let y=!0;try{y=localStorage.getItem(r)!==`off`}catch{}if(y){let e=e=>{d||i.contains(e.target)||(d=!0,m(),h().then(v).catch(()=>{d=!1,m()}))},t=[`pointerdown`,`touchstart`,`click`,`keydown`];v=()=>t.forEach(t=>removeEventListener(t,e)),t.forEach(t=>addEventListener(t,e,{passive:!0}))}m(),i.hidden=!1}</script></body></html><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.BYcL2HTH.js"></script><script>
+  // Зона страницы для служебных панелей: «Варианты» только на первом экране, «Настройки сцены» только в цехе.
+  (() => {
+    const root = document.documentElement
+    const zone = () => {
+      const scene = document.querySelector('.scene'), footer = document.querySelector('.site-footer')
+      if (!scene || !footer) return
+      const y = scrollY + innerHeight / 2
+      const top = scene.getBoundingClientRect().top + scrollY
+      const end = footer.getBoundingClientRect().top + scrollY
+      const bridge = document.querySelector('[data-bridge]')
+      const bridgeTop = bridge ? bridge.getBoundingClientRect().top + scrollY : top
+      // «переход» — пока цвет не растворился полностью (0.6 экрана после того, как его верх дошёл до верха экрана)
+      const z = y < bridgeTop ? 'hero' : y < bridgeTop + innerHeight * 1.1 ? 'bridge' : y < end ? 'scene' : 'footer'
+      if (root.dataset.zone !== z) root.dataset.zone = z
+    }
+    addEventListener('scroll', zone, { passive: true }); addEventListener('resize', zone); zone()
+  })()
+</script>
